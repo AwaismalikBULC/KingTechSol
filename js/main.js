@@ -270,12 +270,15 @@
      HERO FLOW CARD CYCLE
      ========================================================= */
   const flowCards = $$(".flow__card");
-  if (flowCards.length) {
+  const flowTrack = $(".flow__track");
+  if (flowCards.length && flowTrack) {
     let fi = 0;
+    flowTrack.style.setProperty("--flow-progress", fi);
     setInterval(() => {
       flowCards.forEach((c) => c.classList.remove("is-active"));
       fi = (fi + 1) % flowCards.length;
       flowCards[fi].classList.add("is-active");
+      flowTrack.style.setProperty("--flow-progress", fi);
     }, 2600);
   }
 

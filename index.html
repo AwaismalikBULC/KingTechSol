@@ -78,7 +78,9 @@
 
       <div class="flow">
         <p class="flow__label reveal" data-reveal>HOW AN ENGAGEMENT FLOWS</p>
-        <div class="flow__track">
+        <div class="flow__track" style="--flow-progress:0">
+          <span class="flow__line" aria-hidden="true"></span>
+          <span class="flow__line-fill" aria-hidden="true"></span>
           <article class="flow__card is-active" data-flow><span class="flow__num">01</span><span class="flow__icon">⌘</span><h3>Code</h3><p>Websites, apps and connected systems</p></article>
           <article class="flow__card" data-flow><span class="flow__num">02</span><span class="flow__icon">▤</span><h3>Data</h3><p>Clear information for better decisions</p></article>
           <article class="flow__card" data-flow><span class="flow__num">03</span><span class="flow__icon">◉</span><h3>AI</h3><p>Practical automation that saves time</p></article>
@@ -128,29 +130,91 @@
   </div>
 </section>
 
-<!-- ============ DEVELOPMENT SERVICES ============ -->
+<!-- ============ CAPABILITY GROUPS ============ -->
 <section class="section section--light" id="services">
   <div class="container">
-    <div class="section-head split">
-      <div>
+    <div class="caps">
+      <aside class="caps__intro">
         <p class="eyebrow eyebrow--rule" data-reveal>WHAT WE DO</p>
         <h2 class="section-title" data-reveal>Five capability groups, one engineering standard.</h2>
-      </div>
-      <div class="section-head__aside">
-        <div class="section-head__meta" data-reveal><h3>Development</h3><span class="tag-count">8 services</span></div>
-        <p data-reveal>From your first website to the systems your business runs on every day.</p>
-      </div>
-    </div>
+        <p class="caps__intro-note" data-reveal>Scroll through each group to see the services we deliver — all built to the same engineering standard.</p>
+      </aside>
 
-    <div class="cards-grid cards-grid--4" data-stagger>
-      <article class="card card--service tilt" data-card><div class="card__icon">⟨⟩</div><h3>Web Development</h3><p>Fast, responsive websites that make your business easy to find and use.</p><a href="#contact" class="card__link">Explore service →</a></article>
-      <article class="card card--service tilt" data-card><div class="card__icon">⬡</div><h3>Custom Software Development</h3><p>Practical software built around your team and the way you work.</p><a href="#contact" class="card__link">Explore service →</a></article>
-      <article class="card card--service tilt" data-card><div class="card__icon">▯</div><h3>Mobile App Development</h3><p>Simple, reliable iOS and Android apps for your customers.</p><a href="#contact" class="card__link">Explore service →</a></article>
-      <article class="card card--service tilt" data-card><div class="card__icon">◳</div><h3>Shopify Development</h3><p>Online stores designed for easy shopping and smooth checkout.</p><a href="#contact" class="card__link">Explore service →</a></article>
-      <article class="card card--service tilt" data-card><div class="card__icon">⊕</div><h3>WordPress Development</h3><p>Flexible websites that are easy for your team to manage.</p><a href="#contact" class="card__link">Explore service →</a></article>
-      <article class="card card--service tilt" data-card><div class="card__icon">⇄</div><h3>API Integration</h3><p>Connect your tools and keep information moving between systems.</p><a href="#contact" class="card__link">Explore service →</a></article>
-      <article class="card card--service tilt" data-card><div class="card__icon">▦</div><h3>Business Dashboards</h3><p>See the information that matters in one clear workspace.</p><a href="#contact" class="card__link">Explore service →</a></article>
-      <article class="card card--service tilt" data-card><div class="card__icon">▤</div><h3>POS Systems</h3><p>Connected point-of-sale systems for your everyday operations.</p><a href="#contact" class="card__link">Explore service →</a></article>
+      <div class="caps__list">
+        <!-- 1. Development -->
+        <div class="caps__group" data-reveal>
+          <div class="caps__head" data-stagger>
+            <div class="caps__meta" data-card><h3>Development</h3><span class="tag-count">8 services</span></div>
+            <p data-card>From your first website to the systems your business runs on every day.</p>
+          </div>
+          <div class="caps__grid" data-stagger>
+            <article class="card card--service tilt" data-card><div class="card__icon">⟨⟩</div><h3>Web Development</h3><p>Fast, responsive websites that make your business easy to find and use.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">⬡</div><h3>Custom Software Development</h3><p>Practical software built around your team and the way you work.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">▯</div><h3>Mobile App Development</h3><p>Simple, reliable iOS and Android apps for your customers.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">◳</div><h3>Shopify Development</h3><p>Online stores designed for easy shopping and smooth checkout.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">⊕</div><h3>WordPress Development</h3><p>Flexible websites that are easy for your team to manage.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">⇄</div><h3>API Integration</h3><p>Connect your tools and keep information moving between systems.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">▦</div><h3>Business Dashboards</h3><p>See the information that matters in one clear workspace.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">▤</div><h3>POS Systems</h3><p>Connected point-of-sale systems for your everyday operations.</p><a href="#contact" class="card__link">Explore service →</a></article>
+          </div>
+        </div>
+
+        <!-- 2. AI & Data -->
+        <div class="caps__group" data-reveal>
+          <div class="caps__head" data-stagger>
+            <div class="caps__meta" data-card><h3>AI &amp; Data</h3><span class="tag-count">4 services</span></div>
+            <p data-card>Practical automation and clear data that help your team make better decisions.</p>
+          </div>
+          <div class="caps__grid" data-stagger>
+            <article class="card card--service tilt" data-card><div class="card__icon">♧</div><h3>AI Automation</h3><p>Reduce repetitive tasks and give your team more time for useful work.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">◉</div><h3>LLM Integration</h3><p>Connect AI to the information and tools your business already uses.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">▥</div><h3>Data Analytics</h3><p>Turn your data into clear reports and practical business insights.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">✓</div><h3>Human Review Layers</h3><p>Keep people in control of important decisions and actions.</p><a href="#contact" class="card__link">Explore service →</a></article>
+          </div>
+        </div>
+
+        <!-- 3. Marketing & Creative -->
+        <div class="caps__group" data-reveal>
+          <div class="caps__head" data-stagger>
+            <div class="caps__meta" data-card><h3>Marketing &amp; Creative</h3><span class="tag-count">6 services</span></div>
+            <p data-card>Tell a clear story and reach the people that matter to your business.</p>
+          </div>
+          <div class="caps__grid" data-stagger>
+            <article class="card card--service tilt" data-card><div class="card__icon">⌕</div><h3>SEO</h3><p>Make your website easier for people to find when they search.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">◈</div><h3>Social Media</h3><p>Build a consistent, recognisable presence across the platforms that matter.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">✎</div><h3>Content Writing</h3><p>Useful articles and guides that keep your audience coming back.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">¶</div><h3>Copywriting</h3><p>Clear words that help people understand and take action.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">◳</div><h3>Graphic Design</h3><p>A connected, considered look across every touchpoint of your brand.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">▷</div><h3>Video Editing</h3><p>Make every story work for its platform and the people watching.</p><a href="#contact" class="card__link">Explore service →</a></article>
+          </div>
+        </div>
+
+        <!-- 4. Infrastructure & Security -->
+        <div class="caps__group" data-reveal>
+          <div class="caps__head" data-stagger>
+            <div class="caps__meta" data-card><h3>Infrastructure &amp; Security</h3><span class="tag-count">3 services</span></div>
+            <p data-card>Reliable hosting, monitoring and safeguards for the systems your business runs on.</p>
+          </div>
+          <div class="caps__grid" data-stagger>
+            <article class="card card--service tilt" data-card><div class="card__icon">∞</div><h3>Build &amp; Deliver</h3><p>Pipelines, environments and releases that ship changes safely and often.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">▦</div><h3>Run &amp; Host</h3><p>Hosting, scaling and backups chosen to suit how your business operates.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">⛉</div><h3>Watch &amp; Protect</h3><p>Monitoring, access control and sensible safeguards that keep things steady.</p><a href="#contact" class="card__link">Explore service →</a></article>
+          </div>
+        </div>
+
+        <!-- 5. Ongoing Support -->
+        <div class="caps__group" data-reveal>
+          <div class="caps__head" data-stagger>
+            <div class="caps__meta" data-card><h3>Ongoing Support</h3><span class="tag-count">3 services</span></div>
+            <p data-card>Steady care, improvements and the help you need whenever something comes up.</p>
+          </div>
+          <div class="caps__grid" data-stagger>
+            <article class="card card--service tilt" data-card><div class="card__icon">⟳</div><h3>Maintenance</h3><p>Updates, fixes and small improvements that keep everything running well.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">◎</div><h3>Monitoring</h3><p>We watch performance and errors so issues get caught before you do.</p><a href="#contact" class="card__link">Explore service →</a></article>
+            <article class="card card--service tilt" data-card><div class="card__icon">✦</div><h3>Optimisation</h3><p>Steady, measurable improvements to speed, reliability and user experience.</p><a href="#contact" class="card__link">Explore service →</a></article>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
