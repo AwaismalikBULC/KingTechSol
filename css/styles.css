@@ -228,6 +228,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .hero__cta{margin-bottom:46px}
 
 /* flow */
+.hero__flow-wrap{position:relative;z-index:2;margin-top:60px}
 .flow__label{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
 .flow__track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;--flow-progress:0}
 .flow__line{position:absolute;left:10%;right:10%;top:30px;height:2px;background:var(--border);border-radius:2px;z-index:0}
