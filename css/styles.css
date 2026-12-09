@@ -208,15 +208,19 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 /* flow */
 .flow__label{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
-.flow__track{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.flow__card{position:relative;background:rgba(255,255,255,.55);border:1px solid var(--border);border-radius:var(--radius);padding:16px 14px;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .3s}
-.flow__card:hover{transform:translateY(-5px);background:#fff;box-shadow:var(--shadow)}
-.flow__card.is-active{background:#fff;box-shadow:var(--shadow)}
-.flow__num{position:absolute;top:10px;right:10px;display:grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:999px;background:#f3ece6;color:var(--muted);font-size:10px;font-weight:600;transition:.3s}
-.flow__card.is-active .flow__num,.flow__card:hover .flow__num{background:var(--orange);color:#fff}
-.flow__icon{display:block;color:var(--orange);font-size:20px;margin:8px 0 14px}
-.flow__card h3{font-size:14px;font-weight:600;margin-bottom:5px}
-.flow__card p{font-size:11px;color:var(--muted);line-height:1.4}
+.flow__track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;--flow-progress:0}
+.flow__line{position:absolute;left:10%;right:10%;top:30px;height:2px;background:var(--border);border-radius:2px;z-index:0}
+.flow__line-fill{position:absolute;left:10%;top:30px;height:2px;background:var(--orange);border-radius:2px;z-index:1;width:calc(20% * var(--flow-progress));transition:width .7s var(--ease);box-shadow:0 0 12px rgba(255,91,26,.45)}
+.flow__card{position:relative;background:transparent;border:1px solid transparent;border-radius:var(--radius);padding:50px 14px 20px;z-index:2;transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .4s var(--ease),border-color .4s var(--ease)}
+.flow__card:hover:not(.is-active){transform:translateY(-3px);background:rgba(255,255,255,.55);border-color:var(--border)}
+.flow__card.is-active{background:#fff;border-color:var(--border);box-shadow:var(--shadow);transform:translateY(-4px)}
+.flow__num{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;border:1.5px solid var(--border);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.02em;z-index:3;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease),transform .45s var(--ease),box-shadow .4s var(--ease)}
+.flow__card.is-active .flow__num{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateX(-50%) scale(1.08);box-shadow:0 10px 24px -8px rgba(255,91,26,.65)}
+.flow__icon{display:block;color:var(--muted);font-size:22px;margin:4px 0 14px;transition:color .4s var(--ease),transform .5s var(--ease)}
+.flow__card.is-active .flow__icon{color:var(--orange);transform:scale(1.1)}
+.flow__card h3{font-size:14px;font-weight:600;margin-bottom:6px;color:var(--muted);transition:color .4s var(--ease)}
+.flow__card.is-active h3{color:var(--ink)}
+.flow__card p{font-size:12px;color:var(--muted);line-height:1.5}
 .flow__note{margin-top:18px;font-size:12.5px;color:var(--muted)}
 .flow__note .i{color:var(--orange);font-weight:700}
 
@@ -500,6 +504,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .hero{padding:140px 0 70px}
   .section-head.split{grid-template-columns:1fr;gap:18px}
   .flow__track{grid-template-columns:repeat(2,1fr)}
+  .flow__line,.flow__line-fill{display:none}
   .devops,.portfolio,.footer__rows,.footer__cols{grid-template-columns:1fr}
   .footer__cols{grid-template-columns:repeat(2,1fr)}
   .tcard{flex:0 0 100%}
