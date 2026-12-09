@@ -184,6 +184,27 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .cards-grid--4{grid-template-columns:repeat(4,1fr)}
 
 /* =========================================================
+   CAPABILITY GROUPS (sticky left heading + scrolling right)
+   ========================================================= */
+.caps{display:grid;grid-template-columns:.9fr 1.5fr;gap:80px;align-items:start}
+.caps__intro{position:sticky;top:120px;padding-top:4px}
+.caps__intro .eyebrow{margin-bottom:18px}
+.caps__intro-note{margin-top:22px;color:var(--muted);font-size:14px;max-width:34ch;line-height:1.6}
+.caps__list{display:flex;flex-direction:column;gap:90px;position:relative}
+.caps__list::before{content:"";position:absolute;left:-40px;top:8px;bottom:8px;width:2px;background:var(--border);border-radius:2px;opacity:.6}
+.caps__group{position:relative;opacity:0;transform:translateY(60px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.caps__group.in{opacity:1;transform:none}
+.caps__group::before{content:"";position:absolute;left:-46px;top:14px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--border);transition:background .4s var(--ease),border-color .4s var(--ease),transform .4s var(--ease)}
+.caps__group.in::before{background:var(--orange);border-color:var(--orange);transform:scale(1.15);box-shadow:0 6px 18px -6px rgba(255,91,26,.55)}
+.caps__head{margin-bottom:28px}
+.caps__meta{display:flex;align-items:baseline;gap:12px;margin-bottom:10px;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.caps__meta.in{opacity:1;transform:none}
+.caps__meta h3{font-size:30px;font-weight:700;letter-spacing:-1.2px;color:var(--ink)}
+.caps__head p{color:var(--muted);font-size:15px;max-width:48ch;opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease) .08s,transform .6s var(--ease) .08s}
+.caps__head p.in{opacity:1;transform:none}
+.caps__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+
+/* =========================================================
    HERO
    ========================================================= */
 .hero{position:relative;padding:168px 0 90px;overflow:hidden}
@@ -505,6 +526,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .section-head.split{grid-template-columns:1fr;gap:18px}
   .flow__track{grid-template-columns:repeat(2,1fr)}
   .flow__line,.flow__line-fill{display:none}
+  .caps{grid-template-columns:1fr;gap:48px}
+  .caps__intro{position:static}
+  .caps__list{gap:60px}
+  .caps__list::before,.caps__group::before{display:none}
   .devops,.portfolio,.footer__rows,.footer__cols{grid-template-columns:1fr}
   .footer__cols{grid-template-columns:repeat(2,1fr)}
   .tcard{flex:0 0 100%}
@@ -516,6 +541,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   :root{--gutter:16px}
   .hero__title{letter-spacing:-2px}
   .cards-grid--4{grid-template-columns:1fr}
+  .caps__grid{grid-template-columns:1fr}
   .flow__track{grid-template-columns:1fr}
   .tech__panel{grid-template-columns:repeat(2,1fr)}
   .tools__facts{flex-direction:column;gap:16px}
