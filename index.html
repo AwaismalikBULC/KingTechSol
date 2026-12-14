@@ -10,7 +10,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body class="loading">
+
+<!-- ============ PAGE LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__panel loader__panel--top"></div>
+  <div class="loader__panel loader__panel--bottom"></div>
+  <div class="loader__inner">
+    <svg class="loader__logo" viewBox="0 0 440 60" aria-label="KingTechSol">
+      <text x="220" y="46" text-anchor="middle" class="loader__text">KINGTECHSOL</text>
+    </svg>
+    <div class="loader__bar" aria-hidden="true"><span></span></div>
+    <p class="loader__hint">Loading experience…</p>
+  </div>
+</div>
 
 <!-- scroll progress -->
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -58,60 +71,106 @@
     <div class="hero__glow hero__glow--2"></div>
   </div>
 
-  <div class="container hero__inner">
-    <div class="hero__content">
-      <p class="eyebrow reveal" data-reveal>01&nbsp;&nbsp;&nbsp;S&nbsp;P&nbsp;E&nbsp;C&nbsp;T&nbsp;R&nbsp;U&nbsp;M&nbsp;&nbsp;—&nbsp;&nbsp;SOFTWARE&nbsp;·&nbsp;AI&nbsp;·&nbsp;DATA&nbsp;·&nbsp;INFRASTRUCTURE</p>
+  <div class="container hero__stage">
+    <p class="eyebrow reveal" data-reveal>01&nbsp;&nbsp;&nbsp;S&nbsp;P&nbsp;E&nbsp;C&nbsp;T&nbsp;R&nbsp;U&nbsp;M&nbsp;&nbsp;—&nbsp;&nbsp;SOFTWARE&nbsp;·&nbsp;AI&nbsp;·&nbsp;DATA&nbsp;·&nbsp;INFRASTRUCTURE</p>
 
-      <h1 class="hero__title" data-split-lines>
+    <div class="hero__center">
+      <h1 class="hero__title hero__title--big" data-split-lines>
         <span class="line">We Build Digital</span>
-        <span class="line">Products</span>
-        <span class="line">That <span class="accent">Move</span></span>
-        <span class="line"><span class="accent">Businesses</span></span>
-        <span class="line">Forward.</span>
+        <span class="line">Products That</span>
+        <span class="line"><span class="accent">Move</span> Businesses</span>
+        <span class="line"><span class="accent">Forward</span>.</span>
       </h1>
 
-      <p class="hero__sub reveal" data-reveal>Kingtech Solutions helps you build websites, apps and smarter business systems. Simple technology. Clear communication. Made for your next stage of growth.</p>
+      <div class="bot-wrap" aria-hidden="true">
+        <svg class="bot" viewBox="0 0 440 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="botBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#f1ebe0"/>
+            </linearGradient>
+            <linearGradient id="botFace" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2a2622"/>
+              <stop offset="100%" stop-color="#15130f"/>
+            </linearGradient>
+            <radialGradient id="botChest" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="#ffd0b0"/>
+              <stop offset="55%" stop-color="#ff5b1a"/>
+              <stop offset="100%" stop-color="#d84200"/>
+            </radialGradient>
+            <radialGradient id="botAura" cx="50%" cy="55%" r="55%">
+              <stop offset="0%" stop-color="rgba(255,91,26,.35)"/>
+              <stop offset="60%" stop-color="rgba(255,91,26,.07)"/>
+              <stop offset="100%" stop-color="rgba(255,91,26,0)"/>
+            </radialGradient>
+          </defs>
 
-      <div class="hero__cta reveal" data-reveal>
-        <a href="#contact" class="btn btn--solid btn--lg magnetic">Start Your Project <span class="btn__arrow" aria-hidden="true">→</span></a>
-      </div>
+          <circle cx="220" cy="290" r="240" fill="url(#botAura)"/>
 
-      <div class="hero__pills">
-        <span class="pill reveal" data-reveal><i>✓</i> Written scope before we build</span>
-        <span class="pill reveal" data-reveal><i>✓</i> Source and documentation handed over</span>
-        <span class="pill reveal" data-reveal><i>✓</i> Works with your existing team</span>
+          <g class="bot__antenna">
+            <rect x="216" y="30" width="8" height="42" rx="4" fill="#2a2622"/>
+            <circle cx="220" cy="26" r="18" fill="none" stroke="rgba(255,91,26,.35)" stroke-width="2" class="bot__spark-ring"/>
+            <circle cx="220" cy="26" r="10" fill="#ff5b1a" class="bot__spark"/>
+          </g>
+
+          <rect x="34" y="312" width="38" height="142" rx="19" fill="url(#botBody)" stroke="#d8cfc3" stroke-width="2"/>
+          <rect x="368" y="312" width="38" height="142" rx="19" fill="url(#botBody)" stroke="#d8cfc3" stroke-width="2"/>
+          <circle cx="53" cy="470" r="20" fill="url(#botBody)" stroke="#d8cfc3" stroke-width="2"/>
+          <circle cx="387" cy="470" r="20" fill="url(#botBody)" stroke="#d8cfc3" stroke-width="2"/>
+
+          <g class="bot__body">
+            <rect x="80" y="296" width="280" height="200" rx="44" fill="url(#botBody)" stroke="#d8cfc3" stroke-width="2"/>
+            <rect x="80" y="420" width="280" height="76" rx="44" fill="rgba(216,207,195,.2)"/>
+            <circle cx="220" cy="378" r="52" fill="#fff0e7" stroke="#ffd6bf" stroke-width="2"/>
+            <circle cx="220" cy="378" r="32" fill="url(#botChest)" class="bot__chest"/>
+            <circle cx="220" cy="378" r="14" fill="#ffffff" opacity=".85"/>
+            <circle cx="132" cy="460" r="4" fill="#4ccb7f"/>
+            <circle cx="150" cy="460" r="4" fill="#ffc453"/>
+            <circle cx="168" cy="460" r="4" fill="#ff6b5b"/>
+            <rect x="296" y="458" width="20" height="3" rx="1.5" fill="#d8cfc3"/>
+            <rect x="296" y="466" width="14" height="3" rx="1.5" fill="#d8cfc3"/>
+          </g>
+
+          <rect x="202" y="266" width="36" height="34" rx="6" fill="#e8e1d4"/>
+
+          <g class="bot__head">
+            <rect x="90" y="70" width="260" height="210" rx="52" fill="url(#botBody)" stroke="#d8cfc3" stroke-width="2"/>
+            <rect x="78" y="140" width="14" height="70" rx="6" fill="#e8e1d4"/>
+            <rect x="348" y="140" width="14" height="70" rx="6" fill="#e8e1d4"/>
+            <circle cx="85" cy="175" r="4" fill="#ff5b1a"/>
+            <circle cx="355" cy="175" r="4" fill="#ff5b1a"/>
+            <rect x="108" y="100" width="224" height="160" rx="36" fill="url(#botFace)"/>
+            <rect x="108" y="100" width="224" height="40" rx="36" fill="rgba(255,255,255,.04)"/>
+            <circle cx="170" cy="170" r="26" fill="#fafaf4"/>
+            <circle cx="270" cy="170" r="26" fill="#fafaf4"/>
+            <g class="bot__pupil bot__pupil--l">
+              <circle cx="170" cy="170" r="12" fill="#15130f"/>
+              <circle cx="166" cy="166" r="3.5" fill="#ffffff" opacity=".9"/>
+            </g>
+            <g class="bot__pupil bot__pupil--r">
+              <circle cx="270" cy="170" r="12" fill="#15130f"/>
+              <circle cx="266" cy="166" r="3.5" fill="#ffffff" opacity=".9"/>
+            </g>
+            <rect class="bot__lid bot__lid--l" x="144" y="144" width="52" height="52" rx="26" fill="#15130f"/>
+            <rect class="bot__lid bot__lid--r" x="244" y="144" width="52" height="52" rx="26" fill="#15130f"/>
+            <path d="M186 228 Q220 248 254 228" fill="none" stroke="#ff8a4d" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="140" cy="214" r="4" fill="#ff5b1a" opacity=".55"/>
+            <circle cx="300" cy="214" r="4" fill="#ff5b1a" opacity=".55"/>
+          </g>
+        </svg>
       </div>
     </div>
 
-    <!-- floating dev windows cluster -->
-    <div class="hero__visual" aria-hidden="true">
-      <div class="win win--schema float" data-float="1">
-        <div class="win__bar"><span></span><span></span><span></span><em>schema</em></div>
-        <div class="win__body mono">
-          <span class="o">shape</span><br>&nbsp;&nbsp;mapped<br>&nbsp;&nbsp;connected<br><br>workspace<br>──────────
-        </div>
-      </div>
-      <div class="win win--deploy float" data-float="2">
-        <div class="win__bar"><span></span><span></span><span></span><em>Pipeline</em></div>
-        <div class="win__body mono">
-          <span class="muted">$ deploy production</span><br>&nbsp;&nbsp;build&nbsp;<span class="ok">✓</span><br>&nbsp;&nbsp;release<br>&nbsp;&nbsp;<span class="ok">✓ Ready to go</span>
-        </div>
-      </div>
-      <div class="win win--source float" data-float="3">
-        <div class="win__bar"><span></span><span></span><span></span><em>src / services</em></div>
-        <div class="win__body mono code" id="heroCode">
-<span class="ln">12</span> <span class="kw">export function</span> <span class="fn">build</span>(scope) {
-<span class="ln">13</span>   <span class="kw">const</span> plan = <span class="fn">discover</span>(scope)
-<span class="ln">14</span>   <span class="kw">const</span> app&nbsp;&nbsp;= <span class="kw">await</span> <span class="fn">build</span>(plan)
-<span class="ln">15</span>   <span class="kw">return</span> <span class="fn">launch</span>(app) <span class="cm">// yours</span>
-<span class="ln">16</span> }
-        </div>
-      </div>
-      <div class="win win--chat float" data-float="4">
-        <div class="chat__dot"></div>
-        <p>Hi, we're Kingtech Solutions. We build websites, apps and smarter business systems.</p>
-        <p>Tell us what you need, and we'll help you take the next step.</p>
-      </div>
+    <p class="hero__sub reveal" data-reveal>Kingtech Solutions helps you build websites, apps and smarter business systems. Simple technology. Clear communication. Made for your next stage of growth.</p>
+
+    <div class="hero__cta reveal" data-reveal>
+      <a href="#contact" class="btn btn--solid btn--lg magnetic">Start Your Project <span class="btn__arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="hero__pills">
+      <span class="pill reveal" data-reveal><i>✓</i> Written scope before we build</span>
+      <span class="pill reveal" data-reveal><i>✓</i> Source and documentation handed over</span>
+      <span class="pill reveal" data-reveal><i>✓</i> Works with your existing team</span>
     </div>
   </div>
 

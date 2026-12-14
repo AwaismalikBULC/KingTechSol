@@ -138,7 +138,83 @@
     // code typing
     typeCode(1500);
   }
-  requestAnimationFrame(() => requestAnimationFrame(playHero));
+  window.__playHero = playHero;
+
+  /* =========================================================
+     PAGE LOADER
+     ========================================================= */
+  function initLoader() {
+    const loader = $("#loader");
+    const body = document.body;
+    if (!loader) { body.classList.remove("loading"); playHero(); return; }
+    const MIN = 1900;
+    const start = performance.now();
+    const finish = () => {
+      const elapsed = performance.now() - start;
+      const wait = Math.max(0, MIN - elapsed);
+      setTimeout(() => {
+        loader.classList.add("is-done");
+        body.classList.remove("loading");
+        setTimeout(() => { loader.remove(); }, 1100);
+        setTimeout(playHero, 320);
+      }, wait);
+    };
+    if (document.readyState === "complete") finish();
+    else window.addEventListener("load", finish, { once: true });
+  }
+  initLoader();
+
+  /* =========================================================
+     ROBOT: eye tracking, blink, head tilt
+     ========================================================= */
+  function initBot() {
+    const bot = $(".bot");
+    if (!bot) return;
+    const head = bot.querySelector(".bot__head");
+    const pL = bot.querySelector(".bot__pupil--l");
+    const pR = bot.querySelector(".bot__pupil--r");
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    const MAX_X = 6, MAX_Y = 4;
+    const target = { headTilt: 0, cur: 0 };
+    if (fine) {
+      window.addEventListener("mousemove", (e) => {
+        const nx = (e.clientX / window.innerWidth) - 0.5;
+        const ny = (e.clientY / window.innerHeight) - 0.5;
+        tx = Math.max(-1, Math.min(1, nx * 2)) * MAX_X;
+        ty = Math.max(-1, Math.min(1, ny * 2)) * MAX_Y;
+        target.headTilt = nx * 3;
+      });
+    }
+    function tick() {
+      cx = lerp(cx, tx, 0.12);
+      cy = lerp(cy, ty, 0.12);
+      target.cur = lerp(target.cur, target.headTilt, 0.08);
+      if (pL) pL.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px)`;
+      if (pR) pR.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px)`;
+      if (head) head.style.transform = `rotate(${target.cur.toFixed(2)}deg)`;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    // blink loop
+    function scheduleBlink() {
+      const delay = 2200 + Math.random() * 3500;
+      setTimeout(() => {
+        bot.classList.add("is-blinking");
+        setTimeout(() => {
+          bot.classList.remove("is-blinking");
+          // occasional double-blink
+          if (Math.random() < 0.25) {
+            setTimeout(() => {
+              bot.classList.add("is-blinking");
+              setTimeout(() => { bot.classList.remove("is-blinking"); scheduleBlink(); }, 240);
+            }, 160);
+          } else scheduleBlink();
+        }, 240);
+      }, delay);
+    }
+    scheduleBlink();
+  }
+  initBot();
 
   /* =========================================================
      HERO FLOATING WINDOWS: float loop + mouse parallax (rAF)
