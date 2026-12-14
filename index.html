@@ -669,7 +669,7 @@
         <p class="eyebrow eyebrow--rule" data-reveal>OUR CLIENT PROMISE</p>
         <h2 class="section-title" data-reveal>A partner, not just a provider.</h2>
       </div>
-      <p class="section-head__aside" data-reveal>Click a card to bring it to the front, or let them cycle on their own.</p>
+      <p class="section-head__aside" data-reveal>Browse the promises with the arrows, dots or arrow keys — or let them cycle on their own.</p>
     </div>
     <div class="deck" id="deck" data-reveal>
       <article class="deck__card" data-i="0">
@@ -693,11 +693,20 @@
         <footer class="deck__foot"><div class="deck__avatar" style="--c:#0f62d6">O</div><div><strong>Open handover</strong><small>Everything in your name</small></div></footer>
       </article>
     </div>
-    <div class="deck__nav" aria-hidden="true">
-      <button class="deck__dot is-active" data-idx="0"></button>
-      <button class="deck__dot" data-idx="1"></button>
-      <button class="deck__dot" data-idx="2"></button>
-      <button class="deck__dot" data-idx="3"></button>
+    <div class="deck__controls">
+      <button class="deck__arrow" id="deckPrev" aria-label="Previous promise">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="deck__nav" role="tablist">
+        <button class="deck__dot is-active" data-idx="0" aria-label="Promise 1"></button>
+        <button class="deck__dot" data-idx="1" aria-label="Promise 2"></button>
+        <button class="deck__dot" data-idx="2" aria-label="Promise 3"></button>
+        <button class="deck__dot" data-idx="3" aria-label="Promise 4"></button>
+      </div>
+      <div class="deck__counter"><em id="deckIdx">01</em><span>/ 04</span></div>
+      <button class="deck__arrow" id="deckNext" aria-label="Next promise">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
     </div>
   </div>
 </section>

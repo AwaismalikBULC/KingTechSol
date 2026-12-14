@@ -729,8 +729,13 @@
     if (!deck) return;
     const cards = $$(".deck__card", deck);
     const dots = $$(".deck__dot");
+    const prevBtn = $("#deckPrev");
+    const nextBtn = $("#deckNext");
+    const idxEl = $("#deckIdx");
     let i = 0;
     let timer = null;
+    let visible = false;
+    let paused = false;
     function render() {
       cards.forEach((c, n) => {
         const pos = (n - i + cards.length) % cards.length;
@@ -744,16 +749,33 @@
         c.style.cursor = pos === 0 ? "default" : "pointer";
       });
       dots.forEach((d, n) => d.classList.toggle("is-active", n === i));
+      if (idxEl) idxEl.textContent = String(i + 1).padStart(2, "0");
     }
     function next() { i = (i + 1) % cards.length; render(); }
-    function go(n) { i = n; render(); restart(); }
-    function restart() { clearInterval(timer); timer = setInterval(next, 5000); }
+    function prev() { i = (i - 1 + cards.length) % cards.length; render(); }
+    function go(n) { i = ((n % cards.length) + cards.length) % cards.length; render(); restart(); }
+    function restart() {
+      clearInterval(timer);
+      if (visible && !paused) timer = setInterval(next, 5000);
+    }
     cards.forEach((c, n) => c.addEventListener("click", () => { if (n !== i) go(n); }));
     dots.forEach((d, n) => d.addEventListener("click", () => go(n)));
+    if (prevBtn) prevBtn.addEventListener("click", () => { prev(); restart(); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { next(); restart(); });
+    // pause on hover / focus so the user can read
+    const parent = deck.parentElement;
+    ["mouseenter", "focusin"].forEach((ev) => parent.addEventListener(ev, () => { paused = true; restart(); }));
+    ["mouseleave", "focusout"].forEach((ev) => parent.addEventListener(ev, () => { paused = false; restart(); }));
+    // keyboard arrows when deck is in view
+    window.addEventListener("keydown", (e) => {
+      if (!visible) return;
+      if (e.key === "ArrowLeft") { prev(); restart(); }
+      else if (e.key === "ArrowRight") { next(); restart(); }
+    });
     // start when visible
     const io = new IntersectionObserver((ents) => ents.forEach((e) => {
-      if (e.isIntersecting) restart();
-      else clearInterval(timer);
+      visible = e.isIntersecting;
+      restart();
     }), { threshold: 0.3 });
     io.observe(deck);
     render();
