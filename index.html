@@ -384,14 +384,22 @@
       </ul>
       <div class="ai__note" data-reveal><span>ⓘ</span> We recommend AI when it solves a real problem. When a simpler approach works better, we'll say so.</div>
     </div>
-    <div class="ai__flow" data-reveal>
-      <div class="pipe" data-pipe><span class="pipe__ic">▤</span><div><h4>Data</h4><p>Your existing tools and business information</p></div></div>
-      <div class="pipe__arrow">↓</div>
-      <div class="pipe" data-pipe><span class="pipe__ic">◉</span><div><h4>Intelligence</h4><p>Useful models, grounded in your information</p></div></div>
-      <div class="pipe__arrow">↓</div>
-      <div class="pipe" data-pipe><span class="pipe__ic">♧</span><div><h4>Automation</h4><p>Connected to the work your team does</p></div></div>
-      <div class="pipe__arrow">↓</div>
-      <div class="pipe" data-pipe><span class="pipe__ic">◎</span><div><h4>Business outcome</h4><p>Measured against the goals we agree</p></div></div>
+    <div class="ai-term" data-reveal>
+      <div class="ai-term__bar">
+        <span class="ai-term__dot ai-term__dot--r"></span>
+        <span class="ai-term__dot ai-term__dot--y"></span>
+        <span class="ai-term__dot ai-term__dot--g"></span>
+        <em>kingtech-ai · assistant</em>
+        <span class="ai-term__status"><i></i>online</span>
+      </div>
+      <div class="ai-term__body">
+        <div class="ai-term__log" id="aiTermLog" aria-live="polite"></div>
+        <div class="ai-term__prompt">
+          <span class="ai-term__caret">›</span>
+          <span class="ai-term__input" id="aiTermInput"></span>
+          <span class="ai-term__cursor"></span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -405,6 +413,22 @@
         <h2 class="section-title" data-reveal>The unglamorous work that keeps software online.</h2>
       </div>
       <p class="section-head__aside" data-reveal>Reliable hosting, smooth releases and ongoing monitoring keep your business running. We take care of what happens behind the scenes.</p>
+    </div>
+    <div class="dpipe" data-reveal id="dpipe">
+      <div class="dpipe__track"><span class="dpipe__fill" id="dpipeFill"></span><span class="dpipe__packet" id="dpipePacket"></span></div>
+      <ul class="dpipe__nodes" role="list">
+        <li class="dpnode" data-stage="0"><span class="dpnode__ic">⌘</span><strong>Code</strong><em>commit · review</em></li>
+        <li class="dpnode" data-stage="1"><span class="dpnode__ic">⚙</span><strong>Build</strong><em>compile · bundle</em></li>
+        <li class="dpnode" data-stage="2"><span class="dpnode__ic">✓</span><strong>Test</strong><em>unit · e2e · a11y</em></li>
+        <li class="dpnode" data-stage="3"><span class="dpnode__ic">▲</span><strong>Deploy</strong><em>staging · prod</em></li>
+        <li class="dpnode" data-stage="4"><span class="dpnode__ic">◉</span><strong>Monitor</strong><em>uptime · alerts</em></li>
+      </ul>
+      <div class="dpipe__stats" aria-hidden="true">
+        <div><em data-count-to="99.98" data-count-suffix="%" data-count-decimals="2">0</em><span>Uptime · 30d</span></div>
+        <div><em data-count-to="272" data-count-unit="time">0</em><span>Avg deploy time</span></div>
+        <div><em data-count-to="128" data-count-suffix="" >0</em><span>Deploys this quarter</span></div>
+        <div><em data-count-to="0">0</em><span>Failed rollbacks</span></div>
+      </div>
     </div>
     <div class="devops" data-stagger>
       <article class="card card--col" data-card>
