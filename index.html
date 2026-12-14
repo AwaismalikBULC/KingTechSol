@@ -301,22 +301,69 @@
 </section>
 
 <!-- ============ SIX-STAGE PROCESS ============ -->
-<section class="section section--light" id="process">
-  <div class="container process">
-    <div class="process__intro">
-      <p class="eyebrow eyebrow--rule" data-reveal>HOW WE WORK</p>
-      <h2 class="section-title" data-reveal>Six stages, no surprises.</h2>
-      <p data-reveal>A clear process from your first conversation to your next release. We keep you involved and make progress easy to see.</p>
+<section class="pin-process" id="process">
+  <div class="pin-process__pin">
+    <div class="pin-process__stage">
+      <div class="pin-process__head">
+        <p class="eyebrow eyebrow--rule" data-reveal>HOW WE WORK</p>
+        <h2 class="section-title" data-reveal>Six stages, no surprises.</h2>
+        <p data-reveal class="pin-process__lead">A clear process from your first conversation to your next release. Scroll to move through each stage.</p>
+        <div class="pin-process__meter" aria-hidden="true">
+          <span class="pin-process__meter-track"><span class="pin-process__meter-fill" id="ppFill"></span></span>
+          <span class="pin-process__count"><em id="ppIdx">01</em> / 06</span>
+        </div>
+        <div class="pin-process__dots" role="tablist" aria-label="Process stages">
+          <button class="pdot is-active" data-idx="0" aria-label="Discover"></button>
+          <button class="pdot" data-idx="1" aria-label="Plan"></button>
+          <button class="pdot" data-idx="2" aria-label="Build"></button>
+          <button class="pdot" data-idx="3" aria-label="Test"></button>
+          <button class="pdot" data-idx="4" aria-label="Launch"></button>
+          <button class="pdot" data-idx="5" aria-label="Grow"></button>
+        </div>
+      </div>
+      <div class="pin-process__viewport">
+      <div class="pin-process__track" id="ppTrack">
+        <div class="pin-process__rail"><span class="pin-process__rail-fill" id="ppRail"></span></div>
+        <article class="pslide" data-stage="01" data-key="discover">
+          <span class="pslide__num">01</span>
+          <h3>Discover</h3>
+          <p>We learn about your business, your users and what you want to achieve. No guesswork, no jargon — just the right questions until the picture is clear.</p>
+          <ul class="pslide__list" role="list"><li>Business goals</li><li>Technical review</li><li>Requirements</li></ul>
+        </article>
+        <article class="pslide" data-stage="02" data-key="plan">
+          <span class="pslide__num">02</span>
+          <h3>Plan</h3>
+          <p>Together, we agree on the scope, priorities and a practical delivery plan. You sign off on a written scope before anything gets built.</p>
+          <ul class="pslide__list" role="list"><li>Architecture</li><li>Scope</li><li>Roadmap</li></ul>
+        </article>
+        <article class="pslide" data-stage="03" data-key="build">
+          <span class="pslide__num">03</span>
+          <h3>Build</h3>
+          <p>We design and develop in small steps, with weekly demos. You see progress as it happens and can steer the work as it takes shape.</p>
+          <ul class="pslide__list" role="list"><li>Design reviews</li><li>Development</li><li>Weekly demos</li></ul>
+        </article>
+        <article class="pslide" data-stage="04" data-key="test">
+          <span class="pslide__num">04</span>
+          <h3>Test</h3>
+          <p>We check functionality, performance, accessibility and security before launch. Nothing goes live until the fundamentals hold up.</p>
+          <ul class="pslide__list" role="list"><li>QA</li><li>Accessibility</li><li>Security</li></ul>
+        </article>
+        <article class="pslide" data-stage="05" data-key="launch">
+          <span class="pslide__num">05</span>
+          <h3>Launch</h3>
+          <p>We release carefully and make sure everything works as it should. Source, docs and keys are handed over on day one.</p>
+          <ul class="pslide__list" role="list"><li>Deployment</li><li>Monitoring</li><li>Handover</li></ul>
+        </article>
+        <article class="pslide" data-stage="06" data-key="grow">
+          <span class="pslide__num">06</span>
+          <h3>Grow</h3>
+          <p>We stay available for support, improvements and your next big idea. The relationship doesn't end at launch — it starts there.</p>
+          <ul class="pslide__list" role="list"><li>Support</li><li>Iteration</li><li>Optimisation</li></ul>
+        </article>
+      </div>
+      </div>
     </div>
-    <div class="timeline">
-      <div class="timeline__line"><span class="timeline__progress"></span></div>
-      <div class="timeline__item" data-stage><div class="timeline__node">01</div><div class="timeline__content"><h3>Discover</h3><p>We learn about your business, your users and what you want to achieve.</p><div class="chips"><span>Your goals</span><span>Technical review</span><span>Requirements</span></div></div></div>
-      <div class="timeline__item" data-stage><div class="timeline__node">02</div><div class="timeline__content"><h3>Plan</h3><p>Together, we agree on the scope, priorities and a practical delivery plan.</p><div class="chips"><span>Architecture</span><span>Scope</span><span>Roadmap</span></div></div></div>
-      <div class="timeline__item" data-stage><div class="timeline__node">03</div><div class="timeline__content"><h3>Build</h3><p>We design and develop in small steps, with regular updates and demos.</p><div class="chips"><span>Design reviews</span><span>Development</span><span>Weekly demos</span></div></div></div>
-      <div class="timeline__item" data-stage><div class="timeline__node">04</div><div class="timeline__content"><h3>Test</h3><p>We check functionality, performance and usability before launch.</p><div class="chips"><span>QA</span><span>Accessibility</span><span>Security</span></div></div></div>
-      <div class="timeline__item" data-stage><div class="timeline__node">05</div><div class="timeline__content"><h3>Launch</h3><p>We release carefully and make sure everything is working as it should.</p><div class="chips"><span>Deployment</span><span>Monitoring</span><span>Handover</span></div></div></div>
-      <div class="timeline__item" data-stage><div class="timeline__node">06</div><div class="timeline__content"><h3>Grow</h3><p>We stay available for support, improvements and your next big idea.</p><div class="chips"><span>Support</span><span>Iteration</span><span>Optimisation</span></div></div></div>
-    </div>
+    <p class="pin-process__hint" aria-hidden="true">↓ Scroll to advance</p>
   </div>
 </section>
 
@@ -429,34 +476,82 @@
         <p class="eyebrow eyebrow--rule" data-reveal>PORTFOLIO</p>
         <h2 class="section-title" data-reveal>Digital experiences across products and platforms.</h2>
       </div>
-      <p class="section-head__aside" data-reveal>A few example directions for websites, apps and connected platforms. Each project starts with your business needs.</p>
+      <p class="section-head__aside" data-reveal>A few example directions for websites, apps and connected platforms. Hover each project to see it.</p>
     </div>
-    <div class="portfolio" data-stagger>
-      <article class="pcard tilt" data-card>
-        <div class="pcard__preview pcard__preview--edu"><div class="mock mock--edu"><span class="mock__chip">Courses</span><span class="mock__chip">Learners</span><div class="mock__rowline"></div><div class="mock__rowline"></div><div class="mock__rowline sm"></div></div></div>
-        <div class="pcard__body"><span class="pcard__kicker">EDUCATION PLATFORM</span><h3>Learning Management Portal</h3><span class="pcard__meta">WEB APPLICATION · CONCEPT</span><p>A simple place for courses, learners and everyday administration.</p></div>
-      </article>
-      <article class="pcard tilt" data-card>
-        <div class="pcard__preview pcard__preview--portal"><div class="mock mock--portal"><strong>Kingtech Client Portal</strong><small>Your projects. One connected workspace.</small><div class="mock__screen"><p class="mock__hi">Welcome back</p><p class="mock__mut">Your active projects</p><div class="mock__pr"><span style="width:38%"></span></div><div class="mock__pr"><span style="width:55%"></span></div><div class="mock__pr"><span style="width:72%"></span></div></div></div></div>
-        <div class="pcard__body"><span class="pcard__kicker">BUSINESS SOFTWARE</span><h3>Kingtech Client Portal</h3><span class="pcard__meta">CUSTOMER WORKSPACE · CONCEPT</span><p>Keep projects, files and conversations together in one easy-to-use space.</p></div>
-      </article>
-      <article class="pcard tilt" data-card>
-        <div class="pcard__preview pcard__preview--saas"><div class="mock mock--saas"><span class="mock__brand">KINGTECH / BUSINESS PLATFORM</span><b>YOUR BUSINESS.<br>CONNECTED.</b><span class="mock__btn">Explore →</span><div class="mock__dash"><i style="width:90%"></i><i style="width:70%"></i><i style="width:55%"></i><i style="width:40%"></i></div></div></div>
-        <div class="pcard__body"><span class="pcard__kicker">SAAS PLATFORM</span><h3>Business Management App</h3><span class="pcard__meta">CUSTOM SOFTWARE · CONCEPT</span><p>Bring your core operations into one connected digital workspace.</p></div>
-      </article>
-      <article class="pcard tilt" data-card>
-        <div class="pcard__preview pcard__preview--shop"><div class="mock mock--shop"><div class="mock__tile"></div><div class="mock__tile"></div><div class="mock__tile"></div><div class="mock__tile"></div><span class="mock__cart">◉ Checkout</span></div></div>
-        <div class="pcard__body"><span class="pcard__kicker">ECOMMERCE</span><h3>Online Store</h3><span class="pcard__meta">COMMERCE EXPERIENCE · CONCEPT</span><p>An easy shopping experience, from the first visit to checkout.</p></div>
-      </article>
-      <article class="pcard tilt" data-card>
-        <div class="pcard__preview pcard__preview--fin"><div class="mock mock--fin"><div class="mock__bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:70%"></i><i style="height:95%"></i></div><span class="mock__kpi">▲ 24.6%</span></div></div>
-        <div class="pcard__body"><span class="pcard__kicker">FINTECH WEB APP</span><h3>Finance Dashboard</h3><span class="pcard__meta">WEB APPLICATION · CONCEPT</span><p>Turn complex business information into clear and useful insights.</p></div>
-      </article>
-      <article class="pcard tilt" data-card>
-        <div class="pcard__preview pcard__preview--web"><div class="mock mock--web"><div class="mock__nav"><span></span><span></span><span></span></div><b>Service Business</b><span class="mock__btn">Get started →</span></div></div>
-        <div class="pcard__body"><span class="pcard__kicker">CUSTOM WEBSITE</span><h3>Service Business Website</h3><span class="pcard__meta">RESPONSIVE WEBSITE · CONCEPT</span><p>A clear, engaging website that helps customers take the next step.</p></div>
-      </article>
+
+    <ul class="pfolio" id="pfolio" data-reveal role="list">
+      <li class="pfrow" data-key="edu" data-color="#6a4bff">
+        <a href="#contact">
+          <span class="pfrow__idx">01</span>
+          <span class="pfrow__title">Learning Management Portal</span>
+          <span class="pfrow__meta">Education · Web app</span>
+          <span class="pfrow__cta">Open →</span>
+        </a>
+      </li>
+      <li class="pfrow" data-key="portal" data-color="#ff5b1a">
+        <a href="#contact">
+          <span class="pfrow__idx">02</span>
+          <span class="pfrow__title">Kingtech Client Portal</span>
+          <span class="pfrow__meta">Business · Workspace</span>
+          <span class="pfrow__cta">Open →</span>
+        </a>
+      </li>
+      <li class="pfrow" data-key="saas" data-color="#1c1c1c">
+        <a href="#contact">
+          <span class="pfrow__idx">03</span>
+          <span class="pfrow__title">Business Management App</span>
+          <span class="pfrow__meta">SaaS · Custom software</span>
+          <span class="pfrow__cta">Open →</span>
+        </a>
+      </li>
+      <li class="pfrow" data-key="shop" data-color="#1da67a">
+        <a href="#contact">
+          <span class="pfrow__idx">04</span>
+          <span class="pfrow__title">Online Store</span>
+          <span class="pfrow__meta">Ecommerce · Storefront</span>
+          <span class="pfrow__cta">Open →</span>
+        </a>
+      </li>
+      <li class="pfrow" data-key="fin" data-color="#0f62d6">
+        <a href="#contact">
+          <span class="pfrow__idx">05</span>
+          <span class="pfrow__title">Finance Dashboard</span>
+          <span class="pfrow__meta">Fintech · Web app</span>
+          <span class="pfrow__cta">Open →</span>
+        </a>
+      </li>
+      <li class="pfrow" data-key="web" data-color="#d6356b">
+        <a href="#contact">
+          <span class="pfrow__idx">06</span>
+          <span class="pfrow__title">Service Business Website</span>
+          <span class="pfrow__meta">Website · Responsive</span>
+          <span class="pfrow__cta">Open →</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- floating preview that chases the cursor -->
+    <div class="pf-preview" id="pfPreview" aria-hidden="true">
+      <div class="pf-preview__card pf-preview__card--edu" data-view="edu">
+        <div class="mock mock--edu"><span class="mock__chip">Courses</span><span class="mock__chip">Learners</span><div class="mock__rowline"></div><div class="mock__rowline"></div><div class="mock__rowline sm"></div></div>
+      </div>
+      <div class="pf-preview__card pf-preview__card--portal" data-view="portal">
+        <div class="mock mock--portal"><strong>Kingtech Client Portal</strong><small>Your projects. One connected workspace.</small><div class="mock__screen"><p class="mock__hi">Welcome back</p><p class="mock__mut">Your active projects</p><div class="mock__pr"><span style="width:38%"></span></div><div class="mock__pr"><span style="width:55%"></span></div><div class="mock__pr"><span style="width:72%"></span></div></div></div>
+      </div>
+      <div class="pf-preview__card pf-preview__card--saas" data-view="saas">
+        <div class="mock mock--saas"><span class="mock__brand">KINGTECH / BUSINESS PLATFORM</span><b>YOUR BUSINESS.<br>CONNECTED.</b><span class="mock__btn">Explore →</span><div class="mock__dash"><i style="width:90%"></i><i style="width:70%"></i><i style="width:55%"></i><i style="width:40%"></i></div></div>
+      </div>
+      <div class="pf-preview__card pf-preview__card--shop" data-view="shop">
+        <div class="mock mock--shop"><div class="mock__tile"></div><div class="mock__tile"></div><div class="mock__tile"></div><div class="mock__tile"></div><span class="mock__cart">◉ Checkout</span></div>
+      </div>
+      <div class="pf-preview__card pf-preview__card--fin" data-view="fin">
+        <div class="mock mock--fin"><div class="mock__bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:70%"></i><i style="height:95%"></i></div><span class="mock__kpi">▲ 24.6%</span></div>
+      </div>
+      <div class="pf-preview__card pf-preview__card--web" data-view="web">
+        <div class="mock mock--web"><div class="mock__nav"><span></span><span></span><span></span></div><b>Service Business</b><span class="mock__btn">Get started →</span></div>
+      </div>
     </div>
+
     <div class="portfolio__foot" data-reveal><a href="#contact" class="btn btn--outline">Explore project possibilities →</a></div>
   </div>
 </section>
