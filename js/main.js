@@ -174,7 +174,7 @@
     const pL = bot.querySelector(".bot__pupil--l");
     const pR = bot.querySelector(".bot__pupil--r");
     let tx = 0, ty = 0, cx = 0, cy = 0;
-    const MAX_X = 6, MAX_Y = 4;
+    const MAX_X = 14, MAX_Y = 10;
     const target = { headTilt: 0, cur: 0 };
     if (fine) {
       window.addEventListener("mousemove", (e) => {
@@ -182,19 +182,27 @@
         const ny = (e.clientY / window.innerHeight) - 0.5;
         tx = Math.max(-1, Math.min(1, nx * 2)) * MAX_X;
         ty = Math.max(-1, Math.min(1, ny * 2)) * MAX_Y;
-        target.headTilt = nx * 3;
+        target.headTilt = nx * 4;
       });
     }
     function tick() {
-      cx = lerp(cx, tx, 0.12);
-      cy = lerp(cy, ty, 0.12);
-      target.cur = lerp(target.cur, target.headTilt, 0.08);
+      cx = lerp(cx, tx, 0.3);
+      cy = lerp(cy, ty, 0.3);
+      target.cur = lerp(target.cur, target.headTilt, 0.14);
       if (pL) pL.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px)`;
       if (pR) pR.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px)`;
       if (head) head.style.transform = `rotate(${target.cur.toFixed(2)}deg)`;
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
+
+    // Smile when user hovers any "Contact" link/button
+    $$("a[href='#contact']").forEach((a) => {
+      a.addEventListener("mouseenter", () => bot.classList.add("is-smiling"));
+      a.addEventListener("mouseleave", () => bot.classList.remove("is-smiling"));
+      a.addEventListener("focus", () => bot.classList.add("is-smiling"));
+      a.addEventListener("blur", () => bot.classList.remove("is-smiling"));
+    });
     // blink loop
     function scheduleBlink() {
       const delay = 2200 + Math.random() * 3500;
