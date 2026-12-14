@@ -288,15 +288,60 @@
       <p class="eyebrow eyebrow--rule" data-reveal>WHY KINGTECH</p>
       <h2 class="section-title" data-reveal>Built for Business. Engineered for Scale.</h2>
       <p class="why__lead" data-reveal>Good technology should help your business move forward. We keep the focus on your goals, your people and what comes next.</p>
-      <div class="why__quote" data-reveal><span class="why__bar"></span><p>If a simpler solution is the right one, we'll say so. Clear advice comes before extra features.</p></div>
     </div>
-    <div class="why__grid" data-stagger>
-      <article class="card tilt" data-card><div class="card__icon">◎</div><h3>Business-focused solutions</h3><p>We start with what your business needs and build towards a clear outcome.</p></article>
-      <article class="card tilt" data-card><div class="card__icon">▦</div><h3>Technical depth</h3><p>Design, development and integrations handled by one connected team.</p></article>
-      <article class="card tilt" data-card><div class="card__icon">◇</div><h3>Scalable architecture</h3><p>A solid foundation that grows with your business, without extra complexity.</p></article>
-      <article class="card tilt" data-card><div class="card__icon">✦</div><h3>Transparent communication</h3><p>Clear scope, regular updates and straightforward answers at every stage.</p></article>
-      <article class="card tilt" data-card><div class="card__icon">⛉</div><h3>Security as routine</h3><p>Reliable access, sensible safeguards and care for your business information.</p></article>
-      <article class="card tilt" data-card><div class="card__icon">⟳</div><h3>Flexible engagement</h3><p>A new project, ongoing support or help for your existing team.</p></article>
+    <div class="bento" data-stagger>
+      <article class="bento__cell bento__cell--hero tilt" data-card>
+        <div class="bento__icon">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="4" fill="currentColor"/><path d="M32 6V2M32 62V58M6 32H2M62 32H58"/></svg>
+        </div>
+        <h3>Business-focused solutions</h3>
+        <p>We start with what your business actually needs and build toward a clear outcome. No hype, no detours.</p>
+        <div class="bento__kpi"><em id="whyCount">0</em><span>Projects shipped end-to-end</span></div>
+      </article>
+
+      <article class="bento__cell bento__cell--wide tilt" data-card>
+        <div class="bento__icon">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="52" height="36" rx="3"/><path d="M6 24H58M14 34L22 34M14 42H30"/></svg>
+        </div>
+        <h3>Technical depth</h3>
+        <p>Design, development and integrations handled by one connected team — not six vendors passing a Jira ticket around.</p>
+        <ul class="bento__chips"><li>Full-stack</li><li>Mobile</li><li>Data</li><li>AI</li><li>Cloud</li></ul>
+      </article>
+
+      <article class="bento__cell bento__cell--tall tilt" data-card>
+        <div class="bento__icon">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6L56 20V44L32 58L8 44V20Z"/><path d="M32 6V32M32 32L56 20M32 32L8 20"/></svg>
+        </div>
+        <h3>Scalable architecture</h3>
+        <p>A foundation that grows with you, without extra complexity.</p>
+        <div class="bento__bars" aria-hidden="true">
+          <div><i style="--h:40%"></i><em>1k users</em></div>
+          <div><i style="--h:68%"></i><em>10k</em></div>
+          <div><i style="--h:92%"></i><em>100k</em></div>
+        </div>
+      </article>
+
+      <article class="bento__cell tilt" data-card>
+        <div class="bento__icon">
+          <svg viewBox="0 0 64 64" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14H54L46 36H18Z"/><circle cx="20" cy="50" r="4"/><circle cx="44" cy="50" r="4"/></svg>
+        </div>
+        <h3>Transparent communication</h3>
+        <p>Written scope, regular demos, straightforward answers.</p>
+      </article>
+
+      <article class="bento__cell tilt" data-card>
+        <div class="bento__icon">
+          <svg viewBox="0 0 64 64" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6L56 14V32C56 46 44 56 32 60C20 56 8 46 8 32V14Z"/><path d="M22 32L30 40L44 26"/></svg>
+        </div>
+        <h3>Security as routine</h3>
+        <p>Reliable access, sensible safeguards, tested backups.</p>
+      </article>
+
+      <article class="bento__cell bento__cell--quote tilt" data-card>
+        <div class="bento__quote-mark">"</div>
+        <p>If a simpler solution is the right one, we'll say so. Clear advice comes before extra features.</p>
+        <span class="bento__sig">— The Kingtech principle</span>
+      </article>
     </div>
   </div>
 </section>
@@ -609,19 +654,40 @@
 <!-- ============ CLIENT EXPERIENCE (SLIDER) ============ -->
 <section class="section section--light" id="clients">
   <div class="container clients">
-    <p class="eyebrow eyebrow--rule" data-reveal>OUR CLIENT PROMISE</p>
-    <h2 class="section-title" data-reveal>A partner, not just a provider.</h2>
-    <div class="slider" data-reveal>
-      <div class="slider__track" id="sliderTrack">
-        <article class="tcard"><div class="tcard__stars">★★★★★</div><div class="tcard__quote">"</div><p>You should always know what we're building, why it matters and what happens next. We keep the scope clear and the conversation open.</p><footer><span class="tcard__badge">01</span><div><strong>Clear communication</strong><small>From your first conversation</small></div></footer></article>
-        <article class="tcard"><div class="tcard__stars">★★★★★</div><div class="tcard__quote">"</div><p>We listen to the way your business works and create useful solutions around it. Your people stay involved throughout the project.</p><footer><span class="tcard__badge">02</span><div><strong>A collaborative approach</strong><small>From discovery to delivery</small></div></footer></article>
-        <article class="tcard"><div class="tcard__stars">★★★★★</div><div class="tcard__quote">"</div><p>A launch is the beginning, not the end. We can help you maintain, improve and grow your digital products as your business evolves.</p><footer><span class="tcard__badge">03</span><div><strong>Ongoing support</strong><small>From launch to what comes next</small></div></footer></article>
+    <div class="section-head split">
+      <div>
+        <p class="eyebrow eyebrow--rule" data-reveal>OUR CLIENT PROMISE</p>
+        <h2 class="section-title" data-reveal>A partner, not just a provider.</h2>
       </div>
-      <div class="slider__controls">
-        <button class="slider__btn" id="prevSlide" aria-label="Previous">‹</button>
-        <div class="slider__dots" id="sliderDots"></div>
-        <button class="slider__btn" id="nextSlide" aria-label="Next">›</button>
-      </div>
+      <p class="section-head__aside" data-reveal>Click a card to bring it to the front, or let them cycle on their own.</p>
+    </div>
+    <div class="deck" id="deck" data-reveal>
+      <article class="deck__card" data-i="0">
+        <div class="deck__meta"><span class="deck__badge">01</span><div class="deck__stars">★★★★★</div></div>
+        <p class="deck__quote">You should always know what we're building, why it matters and what happens next. We keep the scope clear and the conversation open.</p>
+        <footer class="deck__foot"><div class="deck__avatar" style="--c:#ff5b1a">C</div><div><strong>Clear communication</strong><small>From your first conversation</small></div></footer>
+      </article>
+      <article class="deck__card" data-i="1">
+        <div class="deck__meta"><span class="deck__badge">02</span><div class="deck__stars">★★★★★</div></div>
+        <p class="deck__quote">We listen to the way your business works and create useful solutions around it. Your people stay involved throughout the project.</p>
+        <footer class="deck__foot"><div class="deck__avatar" style="--c:#6a4bff">A</div><div><strong>A collaborative approach</strong><small>From discovery to delivery</small></div></footer>
+      </article>
+      <article class="deck__card" data-i="2">
+        <div class="deck__meta"><span class="deck__badge">03</span><div class="deck__stars">★★★★★</div></div>
+        <p class="deck__quote">A launch is the beginning, not the end. We can help you maintain, improve and grow your digital products as your business evolves.</p>
+        <footer class="deck__foot"><div class="deck__avatar" style="--c:#1da67a">S</div><div><strong>Ongoing support</strong><small>From launch to what comes next</small></div></footer>
+      </article>
+      <article class="deck__card" data-i="3">
+        <div class="deck__meta"><span class="deck__badge">04</span><div class="deck__stars">★★★★★</div></div>
+        <p class="deck__quote">A written scope before anything is built, source and documentation handed over on day one. No lock-in and no guesswork.</p>
+        <footer class="deck__foot"><div class="deck__avatar" style="--c:#0f62d6">O</div><div><strong>Open handover</strong><small>Everything in your name</small></div></footer>
+      </article>
+    </div>
+    <div class="deck__nav" aria-hidden="true">
+      <button class="deck__dot is-active" data-idx="0"></button>
+      <button class="deck__dot" data-idx="1"></button>
+      <button class="deck__dot" data-idx="2"></button>
+      <button class="deck__dot" data-idx="3"></button>
     </div>
   </div>
 </section>
@@ -632,7 +698,13 @@
     <div class="faq__intro">
       <p class="eyebrow eyebrow--rule" data-reveal>QUESTIONS</p>
       <h2 class="section-title" data-reveal>Answers, including the awkward ones.</h2>
+      <div class="faq__search" data-reveal>
+        <span class="faq__search-ic">⌕</span>
+        <input type="text" id="faqSearch" placeholder="Ask anything…" autocomplete="off" aria-label="Search FAQ">
+        <span class="faq__count" id="faqCount">10 answers</span>
+      </div>
     </div>
+    <p class="faq__empty" id="faqEmpty" hidden>No matches — but you can ask us directly. <a href="#contact">Start a conversation →</a></p>
     <div class="faq__list" data-stagger id="faqList">
       <div class="faq__item" data-card><button class="faq__q"><span>What services does Kingtech Solutions provide?</span><i>+</i></button><div class="faq__a"><p>We cover five capability groups: development (web, custom software, mobile, Shopify, WordPress, APIs, dashboards and POS), AI &amp; data, DevOps &amp; infrastructure, marketing &amp; creative, and ongoing support. Most projects combine a few of these.</p></div></div>
       <div class="faq__item" data-card><button class="faq__q"><span>How does the development process work?</span><i>+</i></button><div class="faq__a"><p>Six stages with no surprises: Discover, Plan, Build, Test, Launch and Grow. You stay involved throughout, with a written scope up front and regular demos so progress is always easy to see.</p></div></div>
@@ -654,22 +726,59 @@
     <div class="contact__left">
       <p class="eyebrow eyebrow--rule eyebrow--warm" data-reveal>START HERE</p>
       <h2 class="section-title section-title--invert" data-reveal>Have an Idea? Let's Build It.</h2>
-      <p class="contact__lead" data-reveal>Tell us what you're building, what you want to improve, or the problem you're trying to solve. We'll help you take the next step.</p>
-      <div class="contact__cta" data-reveal>
-        <a href="#" class="btn btn--solid">Start a Conversation →</a>
-        <a href="#" class="btn btn--ghost btn--ghost-dark">Book a consultation</a>
-      </div>
+      <p class="contact__lead" data-reveal>Four quick answers tell us what to send back — no form fatigue, no spam.</p>
       <div class="contact__social" data-reveal><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="More">◎</a></div>
     </div>
-    <div class="contact__right" data-reveal>
-      <p class="contact__panel-title">What happens after you get in touch</p>
-      <ul class="contact__steps" role="list">
-        <li><i>✓</i> We read your message and clarify anything unclear.</li>
-        <li><i>✓</i> We arrange a short call to understand your goals.</li>
-        <li><i>✓</i> We suggest a practical plan and the next steps.</li>
-        <li><i>✓</i> You decide whether you would like to proceed.</li>
-      </ul>
-    </div>
+    <form class="conv" id="convForm" data-reveal novalidate>
+      <div class="conv__thread" id="convThread">
+        <div class="conv__msg conv__msg--a">
+          <span class="conv__who">Kingtech</span>
+          <p>Hi 👋 Tell us a bit about what you'd like to build. We'll suggest a practical next step.</p>
+        </div>
+      </div>
+      <div class="conv__stage" id="convStage">
+        <label class="conv__step is-active" data-step="0">
+          <span class="conv__q">1 / 4 · What are you building?</span>
+          <div class="conv__choices" role="radiogroup">
+            <button type="button" data-value="A new website">A new website</button>
+            <button type="button" data-value="A custom app or platform">A custom app or platform</button>
+            <button type="button" data-value="AI / automation">AI / automation</button>
+            <button type="button" data-value="Something else">Something else</button>
+          </div>
+        </label>
+        <label class="conv__step" data-step="1">
+          <span class="conv__q">2 / 4 · When do you need it?</span>
+          <div class="conv__choices" role="radiogroup">
+            <button type="button" data-value="ASAP">ASAP</button>
+            <button type="button" data-value="Next 1–3 months">Next 1–3 months</button>
+            <button type="button" data-value="Next quarter">Next quarter</button>
+            <button type="button" data-value="Just exploring">Just exploring</button>
+          </div>
+        </label>
+        <label class="conv__step" data-step="2">
+          <span class="conv__q">3 / 4 · Rough budget range?</span>
+          <div class="conv__choices" role="radiogroup">
+            <button type="button" data-value="Under $10k">Under $10k</button>
+            <button type="button" data-value="$10k–$50k">$10k–$50k</button>
+            <button type="button" data-value="$50k+">$50k+</button>
+            <button type="button" data-value="Need advice">Need advice</button>
+          </div>
+        </label>
+        <label class="conv__step" data-step="3">
+          <span class="conv__q">4 / 4 · Where should we reply?</span>
+          <input type="email" id="convEmail" placeholder="you@company.com" autocomplete="email" required>
+          <button type="button" class="btn btn--solid conv__send" id="convSend">Send it →</button>
+        </label>
+        <div class="conv__step conv__step--done" data-step="4">
+          <div class="conv__success">
+            <div class="conv__success-ic">✓</div>
+            <h3>Thanks — message on its way.</h3>
+            <p>We'll reply within one business day with a short note and a time to talk if it helps.</p>
+          </div>
+        </div>
+      </div>
+      <div class="conv__progress"><span id="convProg"></span></div>
+    </form>
   </div>
 </section>
 
@@ -699,7 +808,9 @@
       <a href="#contact" class="frow"><span class="frow__n">02</span><div><small>WORK TOGETHER</small><h4>Partnerships</h4><p>A connected team for your next idea.</p></div><span class="frow__go">Explore possibilities →</span></a>
       <a href="#contact" class="frow"><span class="frow__n">03</span><div><small>KEEP GROWING</small><h4>Ongoing support</h4><p>Help for your products after launch.</p></div><span class="frow__go">Talk about support →</span></a>
     </div>
-    <div class="footer__wordmark" aria-hidden="true">KINGTECH</div>
+    <div class="footer__wordmark" id="footerWord" aria-hidden="true">
+      <span>K</span><span>I</span><span>N</span><span>G</span><span>T</span><span>E</span><span>C</span><span>H</span>
+    </div>
     <div class="footer__base">
       <span>© 2026 Kingtech Solutions. All rights reserved.</span>
       <span>Project examples are self-initiated concepts.</span>

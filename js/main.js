@@ -427,6 +427,7 @@
 
   buildTech(); initTabs(); initSlider(); initFaq();
   initAiTerm(); initDevopsPipe();
+  initBento(); initFaqSearch(); initDeck(); initConv(); initFooterWord();
   onScroll();
 
   /* =========================================================
@@ -618,6 +619,217 @@
       }
     }
     loop();
+  }
+
+  /* =========================================================
+     BENTO — count-up + reveal bars
+     ========================================================= */
+  function initBento() {
+    const bento = $(".bento");
+    if (!bento) return;
+    const io = new IntersectionObserver((ents) => {
+      ents.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target.classList.contains("bento__cell--tall")) e.target.classList.add("in");
+      });
+    }, { threshold: 0.3 });
+    $$(".bento__cell", bento).forEach((c) => io.observe(c));
+    // count-up for the hero card
+    const countEl = $("#whyCount");
+    if (countEl) {
+      const cio = new IntersectionObserver((ents) => ents.forEach((e) => {
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        let t0 = performance.now(), dur = 1600, to = 127;
+        function tick() {
+          const p = Math.min(1, (performance.now() - t0) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          countEl.textContent = "+" + Math.round(to * eased);
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        tick();
+      }), { threshold: 0.4 });
+      cio.observe(countEl);
+    }
+  }
+
+  /* =========================================================
+     FAQ SEARCH — live filter + highlight + typed placeholder
+     ========================================================= */
+  function initFaqSearch() {
+    const input = $("#faqSearch");
+    const list = $("#faqList");
+    const countEl = $("#faqCount");
+    const empty = $("#faqEmpty");
+    if (!input || !list) return;
+    const items = $$(".faq__item", list).map((item) => {
+      const q = $(".faq__q span", item).textContent;
+      const a = $(".faq__a p", item).textContent;
+      return { item, q, a, qText: q.toLowerCase(), aText: a.toLowerCase() };
+    });
+    function filter(term) {
+      term = term.trim().toLowerCase();
+      let shown = 0;
+      items.forEach(({ item, q, a, qText, aText }) => {
+        const hit = !term || qText.includes(term) || aText.includes(term);
+        item.classList.toggle("is-hidden", !hit);
+        if (hit) {
+          shown++;
+          // highlight matches
+          if (term) {
+            const re = new RegExp("(" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+            $(".faq__q span", item).innerHTML = q.replace(re, "<mark>$1</mark>");
+          } else {
+            $(".faq__q span", item).textContent = q;
+          }
+        }
+      });
+      if (countEl) countEl.textContent = shown + (shown === 1 ? " answer" : " answers");
+      if (empty) empty.hidden = shown > 0;
+    }
+    input.addEventListener("input", (e) => filter(e.target.value));
+    // typed placeholder cycling
+    const SUGGESTIONS = [
+      "How long does a project take?",
+      "Do you work with startups?",
+      "Can you add AI to our stack?",
+      "What about ongoing support?",
+      "How do I get started?",
+    ];
+    let si = 0, ci = 0, dir = 1, pause = 0;
+    function typePh() {
+      const target = SUGGESTIONS[si];
+      if (pause > 0) { pause--; setTimeout(typePh, 60); return; }
+      ci += dir;
+      input.placeholder = target.slice(0, ci) + (dir > 0 && ci < target.length ? "▌" : "");
+      if (ci === target.length && dir === 1) { dir = -1; pause = 30; }
+      else if (ci === 0 && dir === -1) { dir = 1; si = (si + 1) % SUGGESTIONS.length; pause = 6; }
+      if (document.activeElement !== input) setTimeout(typePh, dir > 0 ? 55 : 28);
+      else { input.placeholder = "Ask anything…"; setTimeout(typePh, 2000); }
+    }
+    setTimeout(typePh, 1200);
+  }
+
+  /* =========================================================
+     CLIENTS DECK — stacked cards, click/auto rotate
+     ========================================================= */
+  function initDeck() {
+    const deck = $("#deck");
+    if (!deck) return;
+    const cards = $$(".deck__card", deck);
+    const dots = $$(".deck__dot");
+    let i = 0;
+    let timer = null;
+    function render() {
+      cards.forEach((c, n) => {
+        const pos = (n - i + cards.length) % cards.length;
+        c.style.zIndex = cards.length - pos;
+        c.style.transform = [
+          `translateY(${pos * 16}px)`,
+          `scale(${1 - pos * 0.04})`,
+          `rotate(${pos === 0 ? 0 : (pos % 2 === 0 ? 1 : -1) * (pos * 0.6)}deg)`,
+        ].join(" ");
+        c.style.opacity = Math.max(0.5, 1 - pos * 0.12);
+        c.style.cursor = pos === 0 ? "default" : "pointer";
+      });
+      dots.forEach((d, n) => d.classList.toggle("is-active", n === i));
+    }
+    function next() { i = (i + 1) % cards.length; render(); }
+    function go(n) { i = n; render(); restart(); }
+    function restart() { clearInterval(timer); timer = setInterval(next, 5000); }
+    cards.forEach((c, n) => c.addEventListener("click", () => { if (n !== i) go(n); }));
+    dots.forEach((d, n) => d.addEventListener("click", () => go(n)));
+    // start when visible
+    const io = new IntersectionObserver((ents) => ents.forEach((e) => {
+      if (e.isIntersecting) restart();
+      else clearInterval(timer);
+    }), { threshold: 0.3 });
+    io.observe(deck);
+    render();
+  }
+
+  /* =========================================================
+     CONVERSATIONAL CONTACT WIZARD
+     ========================================================= */
+  function initConv() {
+    const form = $("#convForm");
+    if (!form) return;
+    const steps = $$(".conv__step", form);
+    const thread = $("#convThread");
+    const prog = $("#convProg");
+    const answers = [];
+    let step = 0;
+    function show(n) {
+      step = n;
+      steps.forEach((s, i) => s.classList.toggle("is-active", i === n));
+      if (prog) prog.style.width = Math.min(100, ((n + 1) / 4) * 100) + "%";
+    }
+    function addUser(text) {
+      const d = document.createElement("div");
+      d.className = "conv__msg conv__msg--u";
+      d.innerHTML = `<span class="conv__who">You</span><p>${text.replace(/</g, "&lt;")}</p>`;
+      thread.appendChild(d);
+      thread.scrollTop = thread.scrollHeight;
+    }
+    function addBot(text) {
+      const d = document.createElement("div");
+      d.className = "conv__msg conv__msg--a";
+      d.innerHTML = `<span class="conv__who">Kingtech</span><p>${text}</p>`;
+      thread.appendChild(d);
+      thread.scrollTop = thread.scrollHeight;
+    }
+    const followUps = [
+      "Got it. When would you want this ready?",
+      "Noted. What budget range feels right?",
+      "Perfect. Where should we reply?",
+    ];
+    $$(".conv__choices button", form).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.value;
+        const parent = btn.closest(".conv__step");
+        const sIdx = parseInt(parent.dataset.step, 10);
+        $$("button", parent).forEach((b) => b.classList.remove("is-picked"));
+        btn.classList.add("is-picked");
+        addUser(val);
+        answers[sIdx] = val;
+        setTimeout(() => {
+          if (sIdx < 3) {
+            addBot(followUps[sIdx]);
+            show(sIdx + 1);
+          }
+        }, 500);
+      });
+    });
+    const sendBtn = $("#convSend");
+    const emailInput = $("#convEmail");
+    if (sendBtn && emailInput) {
+      sendBtn.addEventListener("click", () => {
+        const v = emailInput.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+          emailInput.focus();
+          emailInput.style.borderColor = "#ff6b5b";
+          setTimeout(() => emailInput.style.borderColor = "", 1200);
+          return;
+        }
+        addUser(v);
+        answers[3] = v;
+        setTimeout(() => { addBot("On it — we'll be in touch shortly."); show(4); if (prog) prog.style.width = "100%"; }, 500);
+      });
+    }
+    show(0);
+  }
+
+  /* =========================================================
+     FOOTER WORDMARK reveal
+     ========================================================= */
+  function initFooterWord() {
+    const el = $("#footerWord");
+    if (!el) return;
+    const io = new IntersectionObserver((ents) => ents.forEach((e) => {
+      if (e.isIntersecting) { el.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.3 });
+    io.observe(el);
   }
 
   /* =========================================================
