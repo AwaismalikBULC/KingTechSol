@@ -48,7 +48,7 @@
     if (header) header.classList.toggle("shrink", y > 40);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
-    updateTimeline();
+    updatePinProcess();
   }
   window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -299,27 +299,87 @@
   }
 
   /* =========================================================
-     PROCESS TIMELINE: progress fill + node activation
+     PIN-PROCESS: horizontal track driven by vertical scroll
      ========================================================= */
-  const timeline = $(".timeline");
-  const tlProgress = $(".timeline__progress");
-  function updateTimeline() {
-    if (!timeline || !tlProgress) return;
-    const r = timeline.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const start = vh * 0.6, end = vh * 0.3;
-    const total = r.height - (end - 0) ;
-    const passed = clamp((start - r.top) / (r.height - (vh - end) + start - end), 0, 1);
-    const p = clamp((start - r.top) / Math.max(1, r.height - (vh * 0.3)), 0, 1);
-    tlProgress.style.height = (p * 100) + "%";
-    $$(".timeline__item").forEach((item) => {
-      const ir = item.getBoundingClientRect();
-      item.classList.toggle("is-on", ir.top < vh * 0.65);
-    });
+  const ppSection = $(".pin-process");
+  const ppTrack = $("#ppTrack");
+  const ppSlides = $$(".pslide");
+  const ppFill = $("#ppFill");
+  const ppRail = $("#ppRail");
+  const ppIdx = $("#ppIdx");
+  const ppDots = $$(".pdot");
+  let ppCurIdx = -1;
+  function updatePinProcess() {
+    if (!ppSection || !ppTrack || ppSlides.length === 0) return;
+    if (window.innerWidth <= 860) return;
+    const r = ppSection.getBoundingClientRect();
+    const scrollable = ppSection.offsetHeight - window.innerHeight;
+    const progress = clamp((-r.top) / Math.max(1, scrollable), 0, 1);
+    const total = ppSlides.length;
+    // Horizontal translate: move the track so cards slide through its viewport
+    const viewport = ppTrack.parentElement;
+    const trackW = ppTrack.scrollWidth;
+    const viewW = viewport ? viewport.clientWidth : ppSection.offsetWidth;
+    const maxShift = Math.max(0, trackW - viewW + 40);
+    ppTrack.style.transform = `translateX(${-progress * maxShift}px)`;
+    // Index & rail
+    const idx = Math.min(total - 1, Math.floor(progress * total * 0.999));
+    if (ppRail) ppRail.style.width = (progress * 100) + "%";
+    if (ppFill) ppFill.style.width = (((idx + 1) / total) * 100) + "%";
+    if (idx !== ppCurIdx) {
+      ppCurIdx = idx;
+      if (ppIdx) ppIdx.textContent = String(idx + 1).padStart(2, "0");
+      ppSlides.forEach((s, i) => {
+        s.classList.toggle("is-active", i === idx);
+        s.classList.toggle("is-past", i < idx);
+      });
+      ppDots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+    }
   }
-  function revealTimelineImmediately() {
-    $$(".timeline__item").forEach((i) => i.classList.add("is-on"));
-    if (tlProgress) tlProgress.style.height = "100%";
+  // dot jump
+  ppDots.forEach((d) => d.addEventListener("click", () => {
+    if (!ppSection) return;
+    const i = parseInt(d.dataset.idx, 10);
+    const scrollable = ppSection.offsetHeight - window.innerHeight;
+    const sectionTop = ppSection.offsetTop;
+    const t = i / (ppSlides.length - 1);
+    window.scrollTo({ top: sectionTop + t * scrollable, behavior: "smooth" });
+  }));
+
+  /* =========================================================
+     PORTFOLIO: floating preview that chases the cursor
+     ========================================================= */
+  const pfolio = $("#pfolio");
+  const pfPreview = $("#pfPreview");
+  if (pfolio && pfPreview && fine) {
+    const cards = $$(".pf-preview__card", pfPreview);
+    let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
+    let cx = tx, cy = ty;
+    let visible = false;
+    pfolio.addEventListener("mousemove", (e) => {
+      tx = e.clientX; ty = e.clientY;
+      if (!visible) { pfPreview.classList.add("is-visible"); visible = true; }
+    });
+    pfolio.addEventListener("mouseleave", () => {
+      pfPreview.classList.remove("is-visible"); visible = false;
+      cards.forEach((c) => c.classList.remove("is-on"));
+    });
+    $$(".pfrow", pfolio).forEach((row) => {
+      const key = row.dataset.key;
+      const color = row.dataset.color;
+      row.style.setProperty("--pf-bg", color);
+      row.addEventListener("mouseenter", () => {
+        cards.forEach((c) => c.classList.toggle("is-on", c.dataset.view === key));
+      });
+    });
+    function pfTick() {
+      cx = lerp(cx, tx, 0.18);
+      cy = lerp(cy, ty, 0.18);
+      pfPreview.style.left = cx + "px";
+      pfPreview.style.top = cy + "px";
+      requestAnimationFrame(pfTick);
+    }
+    requestAnimationFrame(pfTick);
   }
 
   /* =========================================================
