@@ -41,14 +41,22 @@
     });
   });
 
-  /* ---------- header shrink + scroll progress ---------- */
+  /* ---------- header shrink + scroll progress (rAF-throttled) ---------- */
   const bar = $(".scroll-progress span");
-  function onScroll() {
+  let scrollTicking = false;
+  function onScrollFrame() {
     const y = window.scrollY;
     if (header) header.classList.toggle("shrink", y > 40);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
     updatePinProcess();
+    scrollTicking = false;
+  }
+  function onScroll() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(onScrollFrame);
+    }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -625,33 +633,35 @@
      BENTO — count-up + reveal bars
      ========================================================= */
   function initBento() {
-    const bento = $(".bento");
-    if (!bento) return;
-    const io = new IntersectionObserver((ents) => {
-      ents.forEach((e) => {
+    // reveal rows + animate bars
+    $$(".why2__row").forEach((row, i) => {
+      const io = new IntersectionObserver((ents) => ents.forEach((e) => {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
-        if (e.target.classList.contains("bento__cell--tall")) e.target.classList.add("in");
-      });
-    }, { threshold: 0.3 });
-    $$(".bento__cell", bento).forEach((c) => io.observe(c));
-    // count-up for the hero card
-    const countEl = $("#whyCount");
-    if (countEl) {
+        e.target.style.transitionDelay = (i * 0.07) + "s";
+        e.target.classList.add("in");
+      }), { threshold: 0.2 });
+      io.observe(row);
+    });
+    // count-up for stats
+    $$(".why2__stat em[data-count-to]").forEach((el) => {
+      const to = parseInt(el.dataset.countTo, 10);
+      const prefix = el.dataset.countPrefix || "";
+      const suffix = el.dataset.countSuffix || "";
       const cio = new IntersectionObserver((ents) => ents.forEach((e) => {
         if (!e.isIntersecting) return;
         cio.unobserve(e.target);
-        let t0 = performance.now(), dur = 1600, to = 127;
+        let t0 = performance.now(), dur = 1500;
         function tick() {
           const p = Math.min(1, (performance.now() - t0) / dur);
           const eased = 1 - Math.pow(1 - p, 3);
-          countEl.textContent = "+" + Math.round(to * eased);
+          el.textContent = prefix + Math.round(to * eased) + suffix;
           if (p < 1) requestAnimationFrame(tick);
         }
         tick();
       }), { threshold: 0.4 });
-      cio.observe(countEl);
-    }
+      cio.observe(el);
+    });
   }
 
   /* =========================================================
