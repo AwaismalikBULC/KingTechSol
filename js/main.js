@@ -88,7 +88,6 @@
   if (reduce) {
     // make everything visible, keep widgets interactive
     buildTech(); initTabs(); initSlider(); initFaq();
-    revealTimelineImmediately();
     return;
   }
 
@@ -427,6 +426,7 @@
   }
 
   buildTech(); initTabs(); initSlider(); initFaq();
+  initAiTerm(); initDevopsPipe();
   onScroll();
 
   /* =========================================================
@@ -452,18 +452,49 @@
   function buildTech() {
     const panel = $("#techPanel");
     if (!panel) return;
+    let paused = false;
+    let ry = 0, vy = 0.15; // auto spin speed
+    let targetVy = 0.15;
     panel._render = function (key) {
       const items = TECH[key] || [];
-      panel.innerHTML = items.map(([g, name, col]) =>
-        `<div class="tech__chip"><b style="color:${col}">${g || name[0]}</b><span>${name}</span></div>`).join("");
-      if (!reduce) {
-        $$(".tech__chip", panel).forEach((c, i) => {
-          c.style.opacity = 0; c.style.transform = "translateY(12px)";
-          c.style.transition = "opacity .4s var(--ease),transform .4s var(--ease)";
-          setTimeout(() => { c.style.opacity = 1; c.style.transform = "none"; }, 40 + i * 50);
+      const n = items.length;
+      const radius = Math.max(220, n * 42);
+      const chips = items.map(([g, name, col], i) => {
+        const angle = (360 / n) * i;
+        return `<div class="tech__chip" data-angle="${angle}"><b style="color:${col}">${g || name[0]}</b><span>${name}</span></div>`;
+      }).join("");
+      panel.innerHTML = `<div class="tech__orbit" id="techOrbit">${chips}</div><div class="tech__hub" aria-hidden="true"><span>${key.toUpperCase()}</span></div>`;
+      const orbit = panel.querySelector(".tech__orbit");
+      const chipEls = $$(".tech__chip", orbit);
+      chipEls.forEach((c) => {
+        c.addEventListener("mouseenter", () => { paused = true; });
+        c.addEventListener("mouseleave", () => { paused = false; });
+      });
+      cancelAnimationFrame(panel._raf);
+      function spin() {
+        if (!paused) ry -= vy;
+        chipEls.forEach((c) => {
+          const base = parseFloat(c.dataset.angle);
+          const a = (base + ry) * Math.PI / 180;
+          const x = Math.sin(a) * radius;
+          const z = Math.cos(a) * radius;
+          const depth = (z + radius) / (2 * radius); // 0 (back) → 1 (front)
+          const s = 0.7 + depth * 0.5;
+          const opacity = 0.35 + depth * 0.65;
+          c.style.transform = `translate3d(${x}px, 0, ${z}px) scale(${s})`;
+          c.style.opacity = opacity;
+          c.style.zIndex = Math.round(depth * 1000);
         });
+        panel._raf = requestAnimationFrame(spin);
       }
+      spin();
     };
+    // drag-to-spin for touch/mouse
+    let dragging = false, lastX = 0;
+    panel.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; paused = true; panel.setPointerCapture(e.pointerId); });
+    panel.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; ry += dx * 0.5; lastX = e.clientX; });
+    panel.addEventListener("pointerup", () => { dragging = false; paused = false; });
+    panel.addEventListener("pointercancel", () => { dragging = false; paused = false; });
     panel._render("frontend");
   }
   function initTabs() {
@@ -510,5 +541,140 @@
     let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => {
       $$(".faq__item.is-open .faq__a").forEach((a) => { a.style.height = a.scrollHeight + "px"; });
     }, 150); });
+  }
+
+  /* =========================================================
+     AI TERMINAL — simulated prompt/response loop
+     ========================================================= */
+  function initAiTerm() {
+    const log = $("#aiTermLog");
+    const input = $("#aiTermInput");
+    if (!log || !input) return;
+    const CONVOS = [
+      { q: "summarize yesterday's sales",
+        a: "Revenue up 12.4% to $84,210. Subscriptions led; mobile checkout drove 68% of orders." },
+      { q: "draft a follow-up to our enterprise lead",
+        a: "Hi Alex — great chat on Tuesday. Attaching the proposal and a 20-min slot for next week to walk through pricing." },
+      { q: "why did support tickets spike at 3pm?",
+        a: "Checkout error on iOS Safari after the 2:48pm release. Hotfix 3.2.1 shipped at 3:17; ticket rate back to baseline." },
+      { q: "weekly status for the growth squad",
+        a: "+2 features shipped · experiment B won by 7.2% conversion · onboarding time down 41s · 3 bugs open." },
+    ];
+    let visible = false;
+    const io = new IntersectionObserver((ents) => ents.forEach((e) => { visible = e.isIntersecting; }), { threshold: 0.15 });
+    io.observe(log.closest(".ai-term"));
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    async function typeText(el, text, speed) {
+      el.textContent = "";
+      for (let i = 0; i < text.length; i++) {
+        el.textContent += text[i];
+        await sleep(speed + Math.random() * 20);
+      }
+    }
+    async function loop() {
+      let i = 0;
+      // first mount: wait until visible
+      while (!visible) await sleep(400);
+      while (true) {
+        const c = CONVOS[i % CONVOS.length];
+        // type the prompt in the input bar
+        await typeText(input, c.q, 42);
+        await sleep(600);
+        // commit prompt to log
+        const pLine = document.createElement("div");
+        pLine.className = "ai-term__line ai-term__line--p";
+        pLine.innerHTML = `<span class="ai-term__caret">›</span><span>${c.q}</span>`;
+        log.appendChild(pLine);
+        input.textContent = "";
+        // thinking indicator
+        const think = document.createElement("div");
+        think.className = "ai-term__line ai-term__line--think";
+        think.innerHTML = `<span class="ai-term__spin">∴</span><span>thinking…</span>`;
+        log.appendChild(think);
+        log.scrollTop = log.scrollHeight;
+        await sleep(900);
+        think.remove();
+        // stream response word-by-word
+        const rLine = document.createElement("div");
+        rLine.className = "ai-term__line ai-term__line--a";
+        const prefix = document.createElement("span"); prefix.className = "ai-term__bullet"; prefix.textContent = "◆"; rLine.appendChild(prefix);
+        const body = document.createElement("span"); body.className = "ai-term__body-txt"; rLine.appendChild(body);
+        log.appendChild(rLine);
+        const words = c.a.split(" ");
+        for (let w = 0; w < words.length; w++) {
+          body.textContent += (w === 0 ? "" : " ") + words[w];
+          log.scrollTop = log.scrollHeight;
+          await sleep(60 + Math.random() * 90);
+        }
+        await sleep(2200);
+        // clear log, start next
+        while (log.firstChild && log.children.length > 6) log.removeChild(log.firstChild);
+        i++;
+        if (i % CONVOS.length === 0) {
+          // full clear every cycle
+          await sleep(400);
+          log.innerHTML = "";
+        }
+      }
+    }
+    loop();
+  }
+
+  /* =========================================================
+     DEVOPS PIPELINE — packet travels through nodes
+     ========================================================= */
+  function initDevopsPipe() {
+    const pipe = $("#dpipe");
+    if (!pipe) return;
+    const fill = $("#dpipeFill");
+    const packet = $("#dpipePacket");
+    const nodes = $$(".dpnode", pipe);
+    const N = nodes.length;
+    let idx = -1;
+    let running = false;
+    let t0 = 0;
+    const DURATION = 7000; // one full cycle
+    const io = new IntersectionObserver((ents) => ents.forEach((e) => { running = e.isIntersecting; if (running && !t0) { t0 = performance.now(); animate(); } }), { threshold: 0.2 });
+    io.observe(pipe);
+    function animate() {
+      if (!running) { t0 = 0; return; }
+      const t = ((performance.now() - t0) % DURATION) / DURATION;
+      fill.style.width = (t * 100) + "%";
+      packet.style.left = (t * 100) + "%";
+      const active = Math.min(N - 1, Math.floor(t * N));
+      if (active !== idx) {
+        idx = active;
+        nodes.forEach((n, i) => {
+          n.classList.toggle("is-active", i === idx);
+          n.classList.toggle("is-done", i < idx);
+        });
+      }
+      requestAnimationFrame(animate);
+    }
+    // stats counter when section enters viewport
+    const stats = $$("[data-count-to]", pipe);
+    const statIo = new IntersectionObserver((ents) => ents.forEach((e) => {
+      if (!e.isIntersecting) return;
+      statIo.unobserve(e.target);
+      const to = parseFloat(e.target.dataset.countTo);
+      const dec = parseInt(e.target.dataset.countDecimals || "0", 10);
+      const suffix = e.target.dataset.countSuffix || "";
+      const unit = e.target.dataset.countUnit || "";
+      let start = 0, t0 = performance.now(), dur = 1400;
+      function tick() {
+        const p = Math.min(1, (performance.now() - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const v = start + (to - start) * eased;
+        if (unit === "time") {
+          const m = Math.floor(v / 60), s = Math.round(v % 60);
+          e.target.textContent = `${m}m ${s.toString().padStart(2, "0")}s`;
+        } else {
+          e.target.textContent = v.toFixed(dec) + suffix;
+        }
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      tick();
+    }), { threshold: 0.4 });
+    stats.forEach((s) => statIo.observe(s));
   }
 })();
