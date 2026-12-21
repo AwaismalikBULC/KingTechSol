@@ -436,6 +436,7 @@
   buildTech(); initTabs(); initSlider(); initFaq();
   initAiTerm(); initDevopsPipe();
   initBento(); initFaqSearch(); initDeck(); initConv(); initFooterWord();
+  initHeroTerm();
   onScroll();
 
   /* =========================================================
@@ -779,6 +780,89 @@
     }), { threshold: 0.3 });
     io.observe(deck);
     render();
+  }
+
+  /* =========================================================
+     HERO MINI-TERMINAL — looping auto-typed demo
+     ========================================================= */
+  function initHeroTerm() {
+    const box = $("#heroTermLines");
+    if (!box) return;
+    const SCRIPTS = [
+      [
+        [{p:"$ "}, {t:"npm "}, {kw:"run "}, {ac:"deploy"}],
+        [{mut:"⟲ building app-ktsol…"}],
+        [{ok:"✓ "}, {t:"compiled "}, {mut:"(1.2s)"}],
+        [{p:"→ "}, {t:"shipping to "}, {kw:"production"}],
+        [{ok:"✓ "}, {t:"live at "}, {ac:"kingtechsol.io"}],
+        [{mut:"— all systems green —"}],
+      ],
+      [
+        [{p:"$ "}, {t:"kts "}, {ac:"client:new"}],
+        [{mut:"… spinning up workspace"}],
+        [{ok:"✓ "}, {t:"shared slack ready"}],
+        [{ok:"✓ "}, {t:"scope doc "}, {kw:"linked"}],
+        [{ok:"✓ "}, {t:"team assigned "}, {mut:"(4 people)"}],
+        [{p:"→ "}, {t:"first demo in "}, {ac:"7 days"}],
+      ],
+    ];
+    let pick = 0;
+    function render(parts) {
+      const el = document.createElement("div");
+      el.className = "hero__term-line";
+      parts.forEach((p) => {
+        const s = document.createElement("span");
+        const key = Object.keys(p)[0];
+        s.className = key;
+        s.textContent = p[key];
+        el.appendChild(s);
+      });
+      return el;
+    }
+    async function typeLine(lineEl, parts, speed = 22) {
+      // build frames by progressively adding chars
+      const flat = [];
+      parts.forEach((p) => {
+        const key = Object.keys(p)[0];
+        const str = p[key];
+        for (let i = 0; i < str.length; i++) flat.push({ key, ch: str[i] });
+      });
+      for (let i = 0; i < flat.length; i++) {
+        const { key, ch } = flat[i];
+        let span = lineEl.lastElementChild;
+        if (!span || !span.classList.contains(key)) {
+          span = document.createElement("span");
+          span.className = key;
+          lineEl.appendChild(span);
+        }
+        span.textContent += ch;
+        await new Promise((r) => setTimeout(r, speed + Math.random() * 18));
+      }
+    }
+    async function runLoop() {
+      while (true) {
+        box.innerHTML = "";
+        const script = SCRIPTS[pick];
+        for (const parts of script) {
+          const line = document.createElement("div");
+          line.className = "hero__term-line";
+          const cursor = document.createElement("span");
+          cursor.className = "hero__term-cursor";
+          box.appendChild(line);
+          box.appendChild(cursor);
+          await typeLine(line, parts);
+          cursor.remove();
+          await new Promise((r) => setTimeout(r, 260));
+        }
+        // keep a cursor blinking at end for a beat
+        const endCursor = document.createElement("span");
+        endCursor.className = "hero__term-cursor";
+        box.appendChild(endCursor);
+        await new Promise((r) => setTimeout(r, 2800));
+        pick = (pick + 1) % SCRIPTS.length;
+      }
+    }
+    runLoop();
   }
 
   /* =========================================================
