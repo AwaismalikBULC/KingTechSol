@@ -138,9 +138,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   padding:9px 10px 9px 18px;border-radius:999px;transition:padding .4s var(--ease),box-shadow .4s var(--ease);
 }
 .site-header.shrink .nav{box-shadow:0 14px 44px -14px rgba(17,17,17,.28)}
-.nav__logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.3px;flex-shrink:0}
-.nav__mark{display:grid;place-items:center;width:30px;height:30px;background:var(--chip);border-radius:9px}
-.nav__word span{color:var(--orange)}
+.nav__logo{display:flex;align-items:center;flex-shrink:0;line-height:0}
+.nav__logo-img{height:30px;width:auto;display:block;transition:transform .35s var(--ease)}
+.nav__logo:hover .nav__logo-img{transform:translateY(-1px)}
+@media(max-width:600px){.nav__logo-img{height:26px}}
 .nav__links{display:flex;gap:4px;margin-inline:auto}
 .nav__links a{position:relative;font-size:14px;color:#2c2b28;padding:8px 13px;border-radius:999px;transition:color .25s,background .25s}
 .nav__links a::after{content:"";position:absolute;left:50%;bottom:4px;width:0;height:2px;background:var(--orange);border-radius:2px;transform:translateX(-50%);transition:width .3s var(--ease)}
