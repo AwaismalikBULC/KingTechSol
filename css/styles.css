@@ -583,14 +583,14 @@ body.loading{overflow:hidden;height:100vh}
    ========================================================= */
 .hero__inner,.hero__stage{position:relative;z-index:2}
 .hero__stage{display:flex;flex-direction:column}
-.hero__split{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;min-height:620px;margin:24px auto 36px;width:100%}
-.hero__content{text-align:left}
-.hero__content .eyebrow{margin-bottom:22px;display:block}
-.hero__title--big{font-size:clamp(44px,5.4vw,82px);line-height:1.02;letter-spacing:-2.6px;margin:0;position:relative;z-index:1;color:#1a1a1a;text-align:left;max-width:100%}
-.hero__title--big .line{display:block;overflow:visible}
-.hero__title--big .line>span{display:block}
-.hero__content .hero__sub{margin:26px 0 30px;text-align:left;max-width:48ch;font-size:17px;color:var(--muted);line-height:1.55}
-.hero__content .hero__cta{margin-bottom:28px;display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-start}
+.hero__split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;min-height:580px;margin:20px auto 32px;width:100%}
+.hero__content{text-align:left;max-width:600px}
+.hero__content .eyebrow{margin-bottom:18px;display:block}
+.hero__title--big{font-size:clamp(30px,3.4vw,52px);line-height:1.08;letter-spacing:-1.2px;margin:0;position:relative;z-index:1;color:#1a1a1a;text-align:left;max-width:100%}
+.hero__title--big .line{display:block;overflow:visible;white-space:nowrap}
+.hero__title--big .line>span{display:inline}
+.hero__content .hero__sub{margin:20px 0 26px;text-align:left;max-width:46ch;font-size:16px;color:var(--muted);line-height:1.55}
+.hero__content .hero__cta{margin-bottom:22px;display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start}
 
 .hero__trust{display:flex;align-items:center;gap:16px;margin-top:4px}
 .hero__trust-avatars{display:flex;align-items:center}
@@ -602,18 +602,18 @@ body.loading{overflow:hidden;height:100vh}
 .hero__stage .hero__pills{justify-content:flex-start;margin-top:0}
 
 /* Right-side scene */
-.hero__visual{position:relative;display:flex;align-items:center;justify-content:center}
-.hero__scene{position:relative;width:100%;max-width:520px;height:560px}
-.hero__bot{position:absolute !important;top:0 !important;bottom:auto !important;left:50% !important;transform:translateX(-50%) !important;width:min(300px,46vw) !important;z-index:2;filter:drop-shadow(0 16px 36px rgba(0,0,0,.14))}
+.hero__visual{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;overflow:visible}
+.hero__scene{position:relative;width:100%;max-width:460px;height:520px;margin:0 auto}
+.hero__bot{position:absolute !important;top:0 !important;bottom:auto !important;left:50% !important;transform:translateX(-50%) !important;width:min(260px,70%) !important;z-index:2;filter:drop-shadow(0 16px 36px rgba(0,0,0,.14))}
 
-.hero__laptop{position:absolute;left:0;right:0;bottom:30px;margin:0 auto;width:100%;max-width:500px;background:linear-gradient(180deg,#1a1816,#111010);border-radius:16px 16px 22px 22px;padding:12px 12px 0;box-shadow:0 40px 80px -24px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.04) inset;z-index:3}
+.hero__laptop{position:absolute;left:0;right:0;bottom:24px;margin:0 auto;width:100%;max-width:440px;background:linear-gradient(180deg,#1a1816,#111010);border-radius:16px 16px 22px 22px;padding:12px 12px 0;box-shadow:0 40px 80px -24px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.04) inset;z-index:3}
 .hero__laptop-bar{display:flex;align-items:center;gap:7px;padding:2px 10px 10px}
 .hero__laptop-bar span{width:10px;height:10px;border-radius:50%;display:block}
 .hero__laptop-bar span:nth-child(1){background:#ff6b5b}
 .hero__laptop-bar span:nth-child(2){background:#ffc453}
 .hero__laptop-bar span:nth-child(3){background:#4ccb7f}
 .hero__laptop-bar em{font-style:normal;font-size:11px;color:rgba(250,250,244,.42);font-family:'SF Mono',Menlo,Consolas,monospace;margin-left:auto;letter-spacing:.04em}
-.hero__laptop-screen{background:#0b0a09;border-radius:10px;padding:18px 18px 22px;min-height:200px;font-family:'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;line-height:1.75;color:#fafaf4;overflow:hidden;position:relative}
+.hero__laptop-screen{background:#0b0a09;border-radius:10px;padding:16px 16px 20px;min-height:178px;font-family:'SF Mono',Menlo,Consolas,monospace;font-size:12px;line-height:1.7;color:#fafaf4;overflow:hidden;position:relative}
 .hero__laptop-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,91,26,.08),transparent 70%);pointer-events:none;border-radius:10px}
 .hero__term-line{display:block;white-space:pre-wrap;min-height:22px}
 .hero__term-line .pr{color:#ff8a4d}
