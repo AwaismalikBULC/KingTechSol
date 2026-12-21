@@ -461,7 +461,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .tools__right{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px}
 .tools__caps-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
 .tools__caps{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.cap{background:var(--bg-warm);border:1px solid var(--border);border-radius:999px;padding:10px 18px;font-size:13px;font-weight:500;transition:.35s var(--ease);cursor:default}
+.cap{background:var(--chip);border:1px solid var(--border);color:var(--ink);border-radius:999px;padding:10px 18px;font-size:13px;font-weight:500;transition:.35s var(--ease);cursor:default}
 .cap:hover{background:var(--orange);color:#fff;transform:translateY(-3px);border-color:var(--orange)}
 .tools__caps-foot{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px;margin-top:4px}
 
@@ -914,7 +914,7 @@ body.loading{overflow:hidden;height:100vh}
 .why2__row{opacity:0;transform:translateX(-24px);transition:opacity .6s ease,transform .6s cubic-bezier(.4,0,.2,1),background .4s ease,padding .4s cubic-bezier(.4,0,.2,1)}
 .why2__row.in{opacity:1;transform:translateX(0)}
 
-.why2__principle{margin:72px auto 0;max-width:820px;text-align:center;padding:56px 40px 44px;background:var(--ink);color:#fafaf4;border-radius:28px;position:relative;overflow:hidden}
+.why2__principle{margin:72px auto 0;max-width:820px;text-align:center;padding:56px 40px 44px;background:#111;color:#fafaf4;border-radius:28px;position:relative;overflow:hidden}
 .why2__principle::before{content:"";position:absolute;inset:-40% -20% auto auto;width:400px;height:400px;background:radial-gradient(circle,rgba(255,91,26,.25),transparent 60%);pointer-events:none}
 .why2__principle-mark{font-family:Georgia,serif;font-size:96px;line-height:.5;color:var(--orange);margin:0 0 20px;position:relative}
 .why2__principle p{font-size:22px;line-height:1.5;font-style:italic;margin:0 0 18px;letter-spacing:-.2px;color:#fafaf4;position:relative}
