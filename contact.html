@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Kingtech Solutions — Start a Project, Partnership or Support Conversation</title>
+<meta name="description" content="Tell us about your project. We reply within one business day. Book a free 20-minute consultation, start a new build, or ask about ongoing support." />
+<meta name="keywords" content="contact kingtech solutions, hire software development team, free project consultation, book meeting software agency, request quote AI data" />
+<meta property="og:title" content="Contact Kingtech Solutions" />
+<meta property="og:description" content="Start a project, partnership or support conversation. Reply within one business day." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/logo-wordmark.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<link rel="shortcut icon" href="assets/favicon-32.png" />
+<meta name="theme-color" content="#ff5b1a" />
+</head>
+<body class="loading">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__panel loader__panel--top"></div>
+  <div class="loader__panel loader__panel--bottom"></div>
+  <div class="loader__inner">
+    <svg class="loader__logo" viewBox="0 0 440 60" aria-label="KingTechSol">
+      <text x="220" y="46" text-anchor="middle" class="loader__text">KINGTECHSOL</text>
+    </svg>
+    <div class="loader__bar"><span></span></div>
+    <div class="loader__hint">Loading contact</div>
+  </div>
+</div>
+
+<header class="site-header" id="header">
+  <nav class="nav glass" aria-label="Primary">
+    <a href="index.html" class="nav__logo" aria-label="Kingtech Solutions home">
+      <img src="assets/logo-wordmark.webp" alt="KingTechSol" class="nav__logo-img" width="190" height="41" decoding="async" />
+    </a>
+    <ul class="nav__links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="index.html#process">Our process</a></li>
+      <li><a href="index.html#portfolio">Portfolio</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="contact.html" class="is-active">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="#contact-form" class="btn btn--ghost">Free consult</a>
+      <a href="#contact-form" class="btn btn--solid">Book a meeting</a>
+    </div>
+    <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="nav__mobile glass" id="mobileMenu" hidden>
+    <a href="index.html">Home</a><a href="services.html">Services</a><a href="index.html#process">Our process</a>
+    <a href="index.html#portfolio">Portfolio</a><a href="about.html">About us</a><a href="contact.html">Contact</a>
+    <a href="#contact-form" class="btn btn--solid full">Book a meeting</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+  <div class="page-hero__grid" aria-hidden="true"></div>
+  <div class="page-hero__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="page-hero__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Contact</span>
+      </nav>
+      <p class="eyebrow" data-reveal>LET'S TALK</p>
+      <h1 class="page-hero__title" data-reveal>Tell us what you are <span class="accent">trying to build</span>.</h1>
+      <p class="page-hero__sub" data-reveal>Twenty minutes, no sales pitch. We will come back within one business day with what we would do, whether we are a fit and what it would realistically cost.</p>
+      <div class="page-hero__cta" data-reveal>
+        <a href="#contact-form" class="btn btn--solid btn--lg">Start the conversation</a>
+        <a href="#ways" class="btn btn--ghost btn--lg">See the options</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT FORM + INFO (medium dark) ============ -->
+<section class="section section--warm" id="contact-form">
+  <div class="container">
+    <div class="section-head--center">
+      <p class="eyebrow" data-reveal>START HERE</p>
+      <h2 class="section-title" data-reveal>Send us the shape of what you have in mind.</h2>
+      <p data-reveal>A few quick fields — we will reply within one business day with a short, honest first response.</p>
+    </div>
+
+    <div class="contact-layout">
+      <!-- form -->
+      <form class="contact-form" id="contactForm"
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+            data-reveal
+            novalidate>
+        <div class="contact-form__row">
+          <div class="contact-form__field">
+            <label for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" required placeholder="Jane Doe" autocomplete="name" />
+          </div>
+          <div class="contact-form__field">
+            <label for="cf-email">Work email</label>
+            <input id="cf-email" name="email" type="email" required placeholder="jane@company.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="contact-form__row">
+          <div class="contact-form__field">
+            <label for="cf-company">Company</label>
+            <input id="cf-company" name="company" type="text" placeholder="Company Ltd." autocomplete="organization" />
+          </div>
+          <div class="contact-form__field">
+            <label for="cf-type">What are you building?</label>
+            <select id="cf-type" name="project_type">
+              <option value="">— Choose one —</option>
+              <option>A new website</option>
+              <option>A custom web or SaaS app</option>
+              <option>A mobile app</option>
+              <option>AI / automation / data</option>
+              <option>Marketing &amp; creative</option>
+              <option>DevOps / cloud / security</option>
+              <option>Ongoing support or retainer</option>
+              <option>Something else</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="contact-form__row">
+          <div class="contact-form__field">
+            <label for="cf-budget">Rough budget (optional)</label>
+            <select id="cf-budget" name="budget">
+              <option value="">— No preference —</option>
+              <option>Under $10k</option>
+              <option>$10k – $25k</option>
+              <option>$25k – $75k</option>
+              <option>$75k – $200k</option>
+              <option>$200k +</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="contact-form__field">
+            <label for="cf-when">When would you like to start?</label>
+            <select id="cf-when" name="timeline">
+              <option value="">— No preference —</option>
+              <option>As soon as possible</option>
+              <option>In the next 4 weeks</option>
+              <option>In the next quarter</option>
+              <option>Later this year</option>
+              <option>Just exploring</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="contact-form__field">
+          <label for="cf-msg">Tell us about the project</label>
+          <textarea id="cf-msg" name="message" required placeholder="A short description of what you have in mind — goals, the people it is for, anything that already exists."></textarea>
+        </div>
+
+        <!-- Honeypot anti-spam -->
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="contact-form__submit">
+          <div class="contact-form__status" id="cfStatus" aria-live="polite"></div>
+          <button type="submit" class="btn btn--solid btn--lg">Send message →</button>
+        </div>
+      </form>
+
+      <!-- contact info sidebar -->
+      <aside class="contact-info" data-reveal>
+        <div class="contact-info__card">
+          <h4>EMAIL</h4>
+          <p><a href="mailto:hello@kingtechsol.com">hello@kingtechsol.com</a></p>
+          <small>We reply within one business day.</small>
+        </div>
+        <div class="contact-info__card">
+          <h4>BOOK A CALL</h4>
+          <p><a href="https://cal.com/kingtechsol" target="_blank" rel="noopener">20-min free consult →</a></p>
+          <small>No sales pitch, honest first answer.</small>
+        </div>
+        <div class="contact-info__card">
+          <h4>RESPONSE TIME</h4>
+          <p>Within 24 business hours</p>
+          <small>Monday – Friday, your timezone.</small>
+        </div>
+        <div class="contact-info__card">
+          <h4>WORKING HOURS</h4>
+          <p>23/7 ops coverage</p>
+          <small>For production incidents on active retainers.</small>
+        </div>
+        <div class="contact-info__card">
+          <h4>FOLLOW</h4>
+          <p><a href="#">LinkedIn</a> · <a href="#">Facebook</a> · <a href="#">Instagram</a></p>
+          <small>Occasional writing and project updates.</small>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAYS TO WORK WITH US (light) ============ -->
+<section class="section section--light" id="ways">
+  <div class="container">
+    <div class="section-head--center">
+      <p class="eyebrow" data-reveal>WAYS TO WORK WITH US</p>
+      <h2 class="section-title" data-reveal>Pick the conversation that fits.</h2>
+      <p data-reveal>Not every project starts the same way. Tell us which of these looks most like where you are, and we will take it from there.</p>
+    </div>
+
+    <div class="engage">
+      <div class="engage__card" data-reveal>
+        <span class="tag">New project</span>
+        <h3>I want to build something</h3>
+        <p>You have an idea, a redesign or a system to replace. We will scope it, estimate it, and start.</p>
+        <ul role="list">
+          <li>Websites, apps, platforms</li>
+          <li>AI, data, automation</li>
+          <li>Fixed price or milestone</li>
+          <li>First draft of a scope in ~1 week</li>
+        </ul>
+      </div>
+      <div class="engage__card" data-reveal>
+        <span class="tag">Partnership / retainer</span>
+        <h3>I want an ongoing team</h3>
+        <p>A reserved slice of our team every month for build, iterate and support. Flexible, predictable, named people.</p>
+        <ul role="list">
+          <li>Monthly reserved capacity</li>
+          <li>You set the backlog priority</li>
+          <li>Pause or resize anytime</li>
+          <li>One shared channel</li>
+        </ul>
+      </div>
+      <div class="engage__card" data-reveal>
+        <span class="tag">Support / audit</span>
+        <h3>I want help with what I already have</h3>
+        <p>Technical audit, second opinion, performance work, or ongoing care for a product someone else built.</p>
+        <ul role="list">
+          <li>Architecture &amp; security audits</li>
+          <li>Performance &amp; cost review</li>
+          <li>Hand-over from prior vendor</li>
+          <li>Managed care &amp; on-call</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT FAQ (medium dark) ============ -->
+<section class="section section--warm">
+  <div class="container">
+    <div class="section-head--center">
+      <p class="eyebrow" data-reveal>BEFORE YOU SEND</p>
+      <h2 class="section-title" data-reveal>Quick answers to the usual questions.</h2>
+    </div>
+
+    <div class="faq__list" style="max-width:860px;margin:0 auto">
+      <div class="faq__item" data-card data-reveal><button class="faq__q" type="button"><span>How soon will you reply?</span><i>+</i></button><div class="faq__a"><p>Within one business day. Usually sooner. If your enquiry lands over a weekend, you will hear back on Monday morning your timezone.</p></div></div>
+      <div class="faq__item" data-card data-reveal><button class="faq__q" type="button"><span>What happens on the first call?</span><i>+</i></button><div class="faq__a"><p>Twenty minutes, video call. We ask about the business, the people it is for and the result you want. You ask us anything. At the end you get a short written recap and a next step — not a sales deck.</p></div></div>
+      <div class="faq__item" data-card data-reveal><button class="faq__q" type="button"><span>Will you sign an NDA?</span><i>+</i></button><div class="faq__a"><p>Yes. Send yours, or we can send a simple mutual NDA we use regularly. Signed before any detailed discussion.</p></div></div>
+      <div class="faq__item" data-card data-reveal><button class="faq__q" type="button"><span>I only have a rough idea. Is that okay?</span><i>+</i></button><div class="faq__a"><p>Perfectly fine. Early-stage conversations are often the most useful ones — we help you shape the idea before we talk about building it.</p></div></div>
+      <div class="faq__item" data-card data-reveal><button class="faq__q" type="button"><span>Do you work with clients in my country?</span><i>+</i></button><div class="faq__a"><p>Almost certainly. We work remote-first across North America, Europe, the Middle East and Asia-Pacific — we overlap with your working hours for the parts of the project that need it.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND (deep dark) ============ -->
+<section class="section section--dark">
+  <div class="container cta-band">
+    <p class="eyebrow" data-reveal>STILL DECIDING?</p>
+    <h2 data-reveal>Book a free twenty-minute consultation.</h2>
+    <p data-reveal>No slides, no sales pitch. Bring your questions, we will bring our honest first answer.</p>
+    <div class="cta-band__ctas" data-reveal>
+      <a href="https://cal.com/kingtechsol" class="btn btn--solid btn--lg" target="_blank" rel="noopener">Book the call →</a>
+      <a href="#contact-form" class="btn btn--ghost btn--lg">Send a message instead</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" id="footer-root">
+  <div class="footer__atmosphere" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__lead">
+        <p class="eyebrow eyebrow--rule eyebrow--warm">SOLUTIONS / BUILD · CONNECT · GROW</p>
+        <h2 class="footer__headline">The next conversation starts here.</h2>
+        <p class="footer__text">Technology solutions for businesses ready to build, connect and grow.</p>
+        <div class="footer__cta"><a href="#contact-form" class="btn btn--solid">Talk to us →</a><a href="https://cal.com/kingtechsol" class="btn btn--ghost btn--ghost-dark" target="_blank" rel="noopener">Free consultation</a></div>
+        <div class="contact__social"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="More">◎</a></div>
+      </div>
+      <div class="footer__cols">
+        <div><h4>SERVICES</h4><ul role="list"><li><a href="services.html#development">Development</a></li><li><a href="services.html#ai">AI &amp; Data</a></li><li><a href="services.html#marketing">Marketing</a></li><li><a href="services.html#design">Design &amp; Creative</a></li><li><a href="services.html#devops">Infrastructure &amp; Security</a></li></ul></div>
+        <div><h4>SOLUTIONS</h4><ul role="list"><li><a href="about.html">For startups</a></li><li><a href="about.html">For growing companies</a></li><li><a href="index.html#portfolio">Business platforms</a></li><li><a href="services.html">All solutions</a></li></ul></div>
+        <div><h4>COMPANY</h4><ul role="list"><li><a href="about.html">About</a></li><li><a href="index.html#portfolio">Portfolio</a></li><li><a href="index.html#process">Our approach</a></li><li><a href="#">Insights</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>LEGAL</h4><ul role="list"><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Cookie policy</a></li><li><a href="#">Security</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer__rows">
+      <a href="#contact-form" class="frow"><span class="frow__n">01</span><div><small>START A PROJECT</small><h4>Project enquiries</h4><p>Tell us what you have in mind.</p></div><span class="frow__go">Start a conversation →</span></a>
+      <a href="#contact-form" class="frow"><span class="frow__n">02</span><div><small>WORK TOGETHER</small><h4>Partnerships</h4><p>A connected team for your next idea.</p></div><span class="frow__go">Explore possibilities →</span></a>
+      <a href="#contact-form" class="frow"><span class="frow__n">03</span><div><small>KEEP GROWING</small><h4>Ongoing support</h4><p>Help for your products after launch.</p></div><span class="frow__go">Talk about support →</span></a>
+    </div>
+    <div class="footer__wordmark" id="footerWord" aria-hidden="true">
+      <span>K</span><span>I</span><span>N</span><span>G</span><span>T</span><span>E</span><span>C</span><span>H</span><span>S</span><span>O</span><span>L</span>
+    </div>
+    <div class="footer__base">
+      <span>© 2026 Kingtech Solutions. All rights reserved.</span>
+      <span>Project examples are self-initiated concepts.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+<script>
+  // Contact form — Formspree-compatible fetch submit so the page does not navigate away.
+  // To activate: replace YOUR_FORM_ID in the <form action> above with your real Formspree endpoint
+  // (or any endpoint that accepts JSON POSTs and returns 2xx on success).
+  (function () {
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('cfStatus');
+    if (!form || !status) return;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.action.includes('YOUR_FORM_ID')) {
+        status.textContent = 'Form endpoint not configured yet — email hello@kingtechsol.com instead.';
+        status.className = 'contact-form__status is-err';
+        return;
+      }
+      const btn = form.querySelector('button[type="submit"]');
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      status.textContent = ''; status.className = 'contact-form__status';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+        if (res.ok) {
+          status.textContent = 'Thanks — your message is in. We will come back within one business day.';
+          status.className = 'contact-form__status is-ok';
+          form.reset();
+        } else {
+          const data = await res.json().catch(() => ({}));
+          status.textContent = (data.errors && data.errors[0] && data.errors[0].message) || 'Something went wrong. Please try again, or email hello@kingtechsol.com.';
+          status.className = 'contact-form__status is-err';
+        }
+      } catch (err) {
+        status.textContent = 'Network error. Please try again, or email hello@kingtechsol.com.';
+        status.className = 'contact-form__status is-err';
+      } finally {
+        btn.disabled = false; btn.textContent = label;
+      }
+    });
+  })();
+</script>
+</body>
+</html>
